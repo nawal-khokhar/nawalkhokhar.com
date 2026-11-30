@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causes · Nawal Khokhar</title>
+<meta name="description" content="The causes Nawal Khokhar cares about: digital ethics, privacy, and tech oligarchy; mental health in the Muslim community; and marine biology and depolluting our oceans.">
+<link rel="canonical" href="https://nawalkhokhar.com/causes">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Causes · Nawal Khokhar">
+<meta property="og:description" content="Causes nearest and dearest to my heart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Same paper, ink and type as the hub. One readable column; each cause is a short note
+   with a hand-drawn leaf, a few lines in my words, and the organisations I'd send you to. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfbf7,#16201a);
+  --ink:light-dark(#22362a,#e9efe6);
+  --green:light-dark(#3d5a40,#a7c4a0);
+  --soft:light-dark(#7d8c7f,#7f9282);
+  --line:light-dark(#d9e1d6,#2c3a30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Spectral,Georgia,serif;
+  min-height:100svh;padding:clamp(28px,7vh,72px) 20px calc(clamp(28px,6vh,56px) + 44px) clamp(24px,10vw,170px)}
+main{position:relative;z-index:2;max-width:600px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:2px}
+.u{text-decoration:none;background:linear-gradient(var(--green),var(--green)) 0 100%/0 1px no-repeat;transition:background-size .25s,color .2s}
+.u:hover,.u:focus-visible{color:var(--green);background-size:100% 1px}
+
+.back{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:15px;color:var(--soft);letter-spacing:.02em}
+.back span{transition:translate .25s}
+.back:hover span{translate:-3px 0}
+.leaf{height:.42em;width:auto;margin-left:.05em;vertical-align:baseline;transform:rotate(58deg);transform-origin:50% 100%}
+h1{font-weight:600;font-size:clamp(40px,7vw,56px);line-height:1.05;margin:clamp(14px,3vh,28px) 0 0;letter-spacing:-.01em}
+.tag{margin:10px 0 0;color:var(--green);font-size:15px;letter-spacing:.02em}
+
+section{margin-top:clamp(40px,8vh,72px);padding-top:clamp(28px,5vh,40px);border-top:1px solid var(--line)}
+/* Pull quote */
+blockquote{margin:0 0 22px;padding:2px 0 2px 18px;border-left:2px solid var(--green)}
+blockquote p{margin:0;font-size:20px;line-height:1.45;font-style:italic;color:var(--ink)}
+blockquote footer{margin:8px 0 0;font-size:15px;color:var(--green)}
+blockquote footer::before{content:"— "}
+blockquote footer small{display:block;font-size:12.5px;color:var(--soft);letter-spacing:.02em}
+/* Dropdowns */
+.drops{margin-top:clamp(24px,4vh,36px);border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:block;position:relative;padding:14px 32px 14px 0;font-size:18px;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:16px;height:22px;margin-top:-11px;background:url(img/leaf2.webp) center/contain no-repeat;rotate:90deg;opacity:.6;transition:rotate .3s,opacity .2s}
+details[open]>summary::after{rotate:180deg;opacity:1}
+summary:hover .t{color:var(--green)}
+summary .t{transition:color .2s}
+summary small{display:block;font-size:14px;font-style:italic;color:var(--soft);margin-top:1px}
+summary .soon{color:var(--soft)}
+details[open]{padding-bottom:22px}
+details[open]>:not(summary){animation:fadein .3s ease both}
+/* Tabs between the causes (shown only when scripts run; otherwise both sections simply stack) */
+.tabs{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:clamp(28px,6vh,48px);border-bottom:1px solid var(--line)}
+.tabs[hidden]{display:none}
+.tabs a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:-1px;font-size:16.5px;text-decoration:none;color:var(--soft);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.tabs a img{height:20px;width:auto;rotate:var(--r);opacity:.45;transition:opacity .2s}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-selected=true]{color:var(--ink);border-bottom-color:var(--green)}
+.tabs a[aria-selected=true] img{opacity:1}
+.tabbed section{margin-top:0;border-top:0;padding-top:clamp(24px,4vh,36px);animation:fadein .35s ease both}
+.tabbed section[hidden]{display:none}
+@keyframes fadein{from{opacity:0;translate:0 6px}}
+.tabbed .num{display:none}
+@media(max-width:600px){.tabs{gap:0 18px}.tabs a{font-size:16px;gap:5px;white-space:nowrap}.tabs a img{height:15px}}
+.num{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px;letter-spacing:.12em}
+.num img{height:26px;width:auto;rotate:var(--r,20deg)}
+h2{font-weight:600;font-size:clamp(25px,4vw,31px);line-height:1.15;margin:12px 0 14px;letter-spacing:-.005em;text-wrap:balance}
+section p{margin:0;text-wrap:pretty}
+h3{margin:30px 0 8px;font-weight:400;font-style:italic;font-size:15px;color:var(--green);letter-spacing:.01em}
+.orgs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.orgs a{font-size:18px}
+.orgs a::after{content:"↗";font-size:.7em;margin-left:.3em;color:var(--soft);vertical-align:.25em}
+.orgs small{display:block;font-size:14px;color:var(--soft);line-height:1.45}
+.empty{color:var(--soft);opacity:.85}
+.soon{font-size:11px;letter-spacing:.04em;margin-left:.4em;white-space:nowrap}
+.alts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:baseline}
+.alts li{display:contents}
+.alts li>span{color:var(--soft);font-size:15px;text-decoration:line-through;text-decoration-color:var(--line)}
+.alts li>span::after{content:"→";text-decoration:none;display:inline-block;margin-left:10px;color:var(--soft)}
+.alts em{font-style:normal}
+.alts a,.alts .plain{font-size:18px}
+.alts small{font-size:13px;color:var(--soft)}
+
+footer{margin-top:clamp(48px,9vh,80px);font-size:13px;color:var(--soft)}
+footer .dot{padding:0 .6em}
+footer .credit{font-style:italic;white-space:nowrap}
+.birds{font:inherit;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.birds:hover{color:var(--green)}
+@media(max-width:600px){footer .d2{display:none}footer .birds{display:block}}
+
+/* Hand-drawn leaves: a bed along the bottom, a few drifting down, a trail behind the mouse */
+.ground{position:fixed;left:0;right:0;bottom:0;height:44px;pointer-events:none;z-index:0}
+.lf{position:fixed;left:0;top:0;pointer-events:none;z-index:1;will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ground" id="ground" aria-hidden="true"></div>
+<main>
+  <a class="back u" href="./#home"><span aria-hidden="true">←</span> Nawal<img class="leaf" src="img/leaf2.webp" alt="" aria-hidden="true"></a>
+  <h1>Causes</h1>
+  <!-- DRAFT COPY: paragraphs are placeholders until Nawal writes their own.
+       A topic marked <span class="soon">soon</span> shows as greyed out, like the hub's WIP links.
+       To fill one in, replace that <p class="empty"> line with your own text or a <ul class="orgs"> list. -->
+  <p class="tag">causes nearest and dearest to my heart</p>
+
+  <nav class="tabs" role="tablist" aria-label="Causes" hidden>
+    <a role="tab" href="#digital-ethics" aria-controls="digital-ethics"><img src="img/leaf2.webp" alt="" style="--r:-24deg">Digital ethics &amp; privacy</a>
+    <a role="tab" href="#mental-health" aria-controls="mental-health"><img src="img/leaf3.webp" alt="" style="--r:12deg">Mental health &amp; Islam</a>
+    <a role="tab" href="#oceans" aria-controls="oceans"><img src="img/leaf1.webp" alt="" style="--r:40deg">Saving our oceans</a>
+  </nav>
+
+  <section id="digital-ethics" role="tabpanel">
+    <div class="num"><img src="img/leaf2.webp" alt="" style="--r:-24deg">01</div>
+    <h2>Digital ethics, privacy, &amp; tech oligarchy</h2>
+    <blockquote>
+      <p>“Welcome to 2030. I own nothing, have no privacy, and life has never been better.”</p>
+      <footer>Ida Auken<small>Member of Parliament, Parliament of Denmark</small></footer>
+    </blockquote>
+    <p>Divesting from badly behaving companies is an uphill battle, but I'm committed to collecting the best resources I can find so that you feel a little less lost than I was.</p>
+
+    <!-- Dropdowns. To fill one marked "soon", replace its <p class="empty"> line and remove the <span class="soon">soon</span> from its title. -->
+    <div class="drops">
+    <details>
+      <summary><span class="t">Alternatives to big tech companies</span> <small>I add to this list as I find options</small></summary>
+      <ul class="alts">
+        <li><span>Gmail</span><em><a class="u" href="https://proton.me/mail" target="_blank" rel="noopener">Proton Mail</a></em></li>
+        <li><span>Chrome</span><em><a class="u" href="https://www.mozilla.org/firefox/" target="_blank" rel="noopener">Firefox</a> <small>(with a lil tinkering)</small></em></li>
+        <li><span>Google Search</span><em><a class="u" href="https://duckduckgo.com/" target="_blank" rel="noopener">DuckDuckGo</a>, <a class="u" href="https://search.brave.com/" target="_blank" rel="noopener">Brave</a>, &amp; <a class="u" href="https://www.ecosia.org/" target="_blank" rel="noopener">Ecosia</a></em></li>
+        <li><span>WhatsApp</span><em><a class="u" href="https://signal.org/" target="_blank" rel="noopener">Signal</a></em></li>
+        <li><span>Windows</span><em><a class="u" href="https://linuxmint.com/" target="_blank" rel="noopener">Linux (Mint)</a></em></li>
+        <li><span>YouTube</span><em><a class="u" href="https://freetubeapp.io/" target="_blank" rel="noopener">FreeTube</a> <small>(comes with Linux)</small></em></li>
+        <li><span>Microsoft Word</span><em><span class="plain">WordCraft</span></em></li>
+        <li><span>ChatGPT</span><em><span class="plain">Thaura</span> <small>(the real challenge is giving up Claude...)</small></em></li>
+      </ul>
+    </details>
+    <details>
+      <summary><span class="t">Self-hosting guides</span> <span class="soon">soon</span> <small>run your own services instead of renting them</small></summary>
+      <p class="empty">Guides coming soon.</p>
+    </details>
+    <details>
+      <summary><span class="t">Organizations who care</span></summary>
+      <ul class="orgs">
+        <li><a class="u" href="https://www.eff.org/" target="_blank" rel="noopener">Electronic Frontier Foundation</a><small>Defending privacy and free expression online, with guides to protect yourself.</small></li>
+        <li><a class="u" href="https://www.fightforthefuture.org/" target="_blank" rel="noopener">Fight for the Future</a><small>Campaigns you can join against surveillance and Big Tech overreach.</small></li>
+        <li><a class="u" href="https://www.openmarketsinstitute.org/" target="_blank" rel="noopener">Open Markets Institute</a><small>Challenging monopoly power, including Big Tech.</small></li>
+      </ul>
+    </details>
+    <details>
+      <summary><span class="t">Links &amp; videos I find helpful</span> <span class="soon">soon</span></summary>
+      <p class="empty">A running list, coming soon.</p>
+    </details>
+    <details>
+      <summary><span class="t">Products I like</span> <span class="soon">soon</span> <small>if it's free, you're the product</small></summary>
+      <p class="empty">My picks, coming soon.</p>
+    </details>
+    <details>
+      <summary><span class="t">Creators worth following</span> <span class="soon">soon</span> <small>useful content on privacy and tech</small></summary>
+      <p class="empty">A list of people, coming soon.</p>
+    </details>
+    </div>
+  </section>
+
+  <section id="mental-health" role="tabpanel">
+    <div class="num"><img src="img/leaf3.webp" alt="" style="--r:12deg">02</div>
+    <h2>Mental health in the Muslim community</h2>
+    <p>Too many of us carry anxiety, grief, and depression quietly, because of stigma or because care doesn't understand our faith. As someone who has been diagnosed, I want to share what has actually helped me.</p>
+
+    <h3>Where to find support</h3>
+    <ul class="orgs">
+      <li><a class="u" href="https://khalilcenter.com/" target="_blank" rel="noopener">Khalil Center</a><small>Faith-integrated counselling and psychology.</small></li>
+    </ul>
+
+    <h3>Strategies I use</h3>
+    <p class="empty">What helps me day to day, in my own words. <span class="soon">soon</span></p>
+  </section>
+
+  <section id="oceans" role="tabpanel">
+    <div class="num"><img src="img/leaf1.webp" alt="" style="--r:40deg">03</div>
+    <h2>Marine biology &amp; depolluting our oceans</h2>
+    <p>The ocean gives us about half the oxygen we breathe and is home to life we've barely begun to understand, and we're filling it with plastic. I want to learn about it, protect it, and help clean it up.</p>
+
+    <h3>Why the ocean</h3>
+    <p class="empty">What first drew me to marine life. <span class="soon">soon</span></p>
+
+    <h3>Who's cleaning it up</h3>
+    <!-- Suggestions to start from: keep, swap, or remove any. -->
+    <ul class="orgs">
+      <li><a class="u" href="https://theoceancleanup.com/" target="_blank" rel="noopener">The Ocean Cleanup</a><small>Removing plastic from the ocean and intercepting it in rivers.</small></li>
+      <li><a class="u" href="https://oceana.org/" target="_blank" rel="noopener">Oceana</a><small>Campaigning for policies that protect and restore the oceans.</small></li>
+      <li><a class="u" href="https://www.surfrider.org/" target="_blank" rel="noopener">Surfrider Foundation</a><small>Local beach cleanups and coastal protection you can join.</small></li>
+    </ul>
+
+    <h3>Links &amp; videos I find helpful</h3>
+    <p class="empty">Documentaries, scientists, and creators worth your time. <span class="soon">soon</span></p>
+  </section>
+
+  <footer>© <span id="yr">2026</span> Nawal Khokhar<span class="dot">·</span><em class="credit">all art hand-drawn by me</em><span class="dot d2">·</span><button id="birds" class="birds" aria-pressed="false">play audio</button></footer>
+</main>
+<script>
+{
+  // Tabs: show one cause at a time. The address bar keeps the open tab (#digital-ethics or #mental-health).
+  const nav = document.querySelector('.tabs'), tabs = [...nav.querySelectorAll('a')];
+  const show = (id, focus) => {
+    if (!tabs.some(t => t.hash === '#' + id)) id = tabs[0].hash.slice(1);
+    for (const t of tabs) {
+      const on = t.hash === '#' + id;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.hash.slice(1)).hidden = !on;
+      if (on && focus) t.focus();
+    }
+  };
+  nav.hidden = false; document.body.classList.add('tabbed');
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', t.hash); show(t.hash.slice(1)); });
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; history.replaceState(null, '', n.hash); show(n.hash.slice(1), true); }
+    });
+  });
+  show(location.hash.slice(1));
+}
+</script>
+<script>
+{
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const LEAVES = ['img/leaf1.webp', 'img/leaf2.webp', 'img/leaf3.webp'];
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const ground = document.getElementById('ground');
+  const MAX = 70, piled = [];
+  const make = size => {
+    const el = document.createElement('img');
+    el.className = 'lf'; el.alt = ''; el.src = pick(LEAVES);
+    el.style.height = size + 'px';
+    return el;
+  };
+  const rest = (el, x, size, rot) => {
+    const y = innerHeight - size * .8 - Math.random() * 22;
+    el.style.transform = `translate(${x}px,${y}px) rotate(${rot}deg)`;
+    el.style.opacity = .7 + Math.random() * .3;
+    el.dataset.x = x; el.dataset.s = size; el.dataset.r = rot;
+    piled.push(el);
+    if (piled.length > MAX) {
+      const old = piled.shift();
+      old.animate([{opacity: old.style.opacity}, {opacity: 0}], {duration: 600}).onfinish = () => old.remove();
+    }
+  };
+  const bed = Math.round(innerWidth / 34);
+  for (let i = 0; i < bed; i++) {
+    const size = 18 + Math.random() * 12, el = make(size);
+    ground.appendChild(el);
+    rest(el, Math.random() * (innerWidth - size), size, 50 + Math.random() * 80 * (Math.random() < .5 ? 1 : -1) + (Math.random() < .5 ? 180 : 0));
+  }
+  addEventListener('resize', () => {
+    for (const el of piled) {
+      const sz = +el.dataset.s, x = Math.min(+el.dataset.x, innerWidth - sz);
+      el.style.transform = `translate(${x}px,${innerHeight - sz * .8 - Math.random() * 22}px) rotate(${el.dataset.r}deg)`;
+    }
+  });
+
+  let falling = 0;
+  const fall = (x, y, size, r0) => {
+    falling++;
+    const el = make(size);
+    ground.appendChild(el);
+    const endX = Math.max(0, Math.min(innerWidth - size, x + (Math.random() - .5) * 140));
+    const endY = innerHeight - size * .8 - Math.random() * 22;
+    const r1 = r0 + (Math.random() - .5) * 540;
+    const sway = (Math.random() < .5 ? -1 : 1) * (20 + Math.random() * 30);
+    el.animate([
+      {transform: `translate(${x}px,${y}px) rotate(${r0}deg) scale(.6)`, opacity: 0},
+      {transform: `translate(${x}px,${y + 6}px) rotate(${r0 + 20}deg) scale(1)`, opacity: 1, offset: .08},
+      {transform: `translate(${x + sway}px,${y + (endY - y) * .35}px) rotate(${(r0 + r1) / 2}deg)`, offset: .4},
+      {transform: `translate(${(x + endX) / 2 - sway}px,${y + (endY - y) * .7}px) rotate(${r1 - 30}deg)`, offset: .72},
+      {transform: `translate(${endX}px,${endY}px) rotate(${r1}deg)`, opacity: .9}
+    ], {duration: 1800 + Math.max(0, endY - y) * 3, easing: 'ease-in-out'}).onfinish = () => { falling--; rest(el, endX, size, r1); };
+  };
+
+  if (!still) {
+    if (matchMedia('(pointer:fine)').matches) {
+      let lx = -99, ly = -99;
+      addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        if (Math.hypot(e.clientX - lx, e.clientY - ly) < 38 || falling > 20) return;
+        lx = e.clientX; ly = e.clientY;
+        const size = 18 + Math.random() * 12;
+        fall(lx - size / 2, ly - size / 2, size, Math.random() * 360);
+      }, {passive: true});
+    }
+    // Now and then a leaf drifts down from above, on the right side, away from the text
+    const drop = () => {
+      const size = 20 + Math.random() * 12;
+      const x = innerWidth * (innerWidth > 900 ? .62 + Math.random() * .34 : .1 + Math.random() * .8);
+      fall(x, -size, size, Math.random() * 360);
+      setTimeout(drop, 3000 + Math.random() * 4000);
+    };
+    setTimeout(drop, 1500);
+  }
+}
+</script>
+<script>
+{
+  // Birdsong carries over from the hub: it starts on the first click or key press unless muted there.
+  const btn = document.getElementById('birds');
+  const rec = new Audio('audio/birds.mp3');
+  rec.loop = true; rec.preload = 'auto'; rec.volume = 0;
+  let on = false, fadeT;
+  const save = v => { try { localStorage.setItem('birds', v); } catch (e) {} };
+  const muted = () => { try { return localStorage.getItem('birds') === 'off'; } catch (e) { return false; } };
+  const fade = to => {
+    clearInterval(fadeT);
+    fadeT = setInterval(() => {
+      rec.volume = Math.max(0, Math.min(to || 1, rec.volume + (to > rec.volume ? .02 : -.04)));
+      if ((to > 0 && rec.volume >= to) || (to === 0 && rec.volume <= 0)) { clearInterval(fadeT); if (to === 0) rec.pause(); }
+    }, 60);
+  };
+  const start = () => {
+    if (on) return;
+    on = true;
+    rec.play().then(() => fade(.55)).catch(() => { on = false; });
+    btn.textContent = 'mute audio'; btn.setAttribute('aria-pressed', 'true');
+  };
+  const stop = () => {
+    on = false; fade(0);
+    btn.textContent = 'play audio'; btn.setAttribute('aria-pressed', 'false');
+  };
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (on) { stop(); save('off'); } else { start(); save('on'); }
+  });
+  if (!muted()) {
+    const first = e => { if (e.target === btn) return; removeEventListener('pointerdown', first); removeEventListener('keydown', first); if (!muted()) start(); };
+    addEventListener('pointerdown', first);
+    addEventListener('keydown', first);
+  }
+}
+</script>
+</body>
+</html>

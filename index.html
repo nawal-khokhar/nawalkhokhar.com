@@ -123,7 +123,7 @@ body.pre .canopy img{animation-play-state:paused}
     {name: 'Essays',             url: ''},
     {name: 'Fayakun Podcast',    url: ''},
     // What I support
-    {name: 'Causes',             url: '', gap: true},
+    {name: 'Causes',             url: 'causes.html', gap: true},
     // Where to find me
     {name: 'LinkedIn',           url: 'https://www.linkedin.com/in/-nawal-khokhar/', gap: true},
     {name: 'GitHub',             url: 'https://github.com/nawal-khokhar'},
@@ -132,7 +132,7 @@ body.pre .canopy img{animation-play-state:paused}
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     document.getElementById('links').innerHTML = links.map(l => {
     return l.url
-      ? `<li${l.gap ? ' class="gap"' : ''}><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a></li>`
+      ? `<li${l.gap ? ' class="gap"' : ''}><a href="${esc(l.url)}"${/^https?:/.test(l.url) ? ' target="_blank" rel="noopener"' : ''}>${esc(l.name)}</a></li>`
       : `<li${l.gap ? ' class="gap"' : ''}><span class="off" aria-disabled="true">${esc(l.name)} <small>soon</small></span></li>`;
   }).join('');
   document.getElementById('yr').textContent = new Date().getFullYear();
@@ -412,6 +412,8 @@ body.pre .canopy img{animation-play-state:paused}
       setTimeout(end, 2000);
     }, 350);
   });
+  // Coming back from a subpage (its "← Nawal" link goes to ./#home) skips the welcome screen.
+  if (location.hash === '#home') { entered = true; finish(); history.replaceState(null, '', location.pathname); }
 }
 </script>
 </body>
