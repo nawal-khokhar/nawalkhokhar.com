@@ -70,18 +70,21 @@ main{position:relative;z-index:2}
 @media(max-width:900px){.tree{left:auto;right:-14vw;height:88vh}}
 @media(max-width:600px){.tree{right:-34vw;height:min(58svh,112vw)}}
 
-/* Welcome screen */
-.intro{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px;text-align:center}
+/* Welcome screen: the real page name is moved to the centre while the rest is hidden, then glides home */
+.intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;text-align:center;pointer-events:none}
+.intro .enter{pointer-events:auto}
 .intro p{margin:0;font-size:clamp(26px,4.4vw,44px);line-height:1.25;color:var(--ink);text-wrap:balance}
 .intro .hi{transition:opacity .5s}
-.intro .nm{display:inline-block;font-weight:600;font-size:clamp(40px,7vw,56px);letter-spacing:-.01em;line-height:1.05;transform-origin:0 0;white-space:nowrap}
+.intro .ph{display:inline-block;visibility:hidden;font-weight:600;font-size:clamp(40px,7vw,56px);letter-spacing:-.01em;line-height:1.05;white-space:nowrap}
 .enter{margin-top:clamp(22px,5vh,40px);font:inherit;font-size:17px;color:var(--green);background:none;border:0;padding:10px 4px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;transition:opacity .4s,color .2s}
 .enter:hover,.enter:focus-visible{color:var(--ink);text-decoration-color:var(--green)}
 .intro.go .hi,.intro.go .enter{opacity:0}
-.intro.out{background:transparent;transition:background .7s}
-@media(max-width:600px){.intro .hi{display:block;margin-bottom:4px}}
+h1 .tn{display:inline-block;transform-origin:0 0;white-space:nowrap}
+.tree,.ground,.tag,ul,footer{transition:opacity 1s ease}
+body.pre .tree,body.pre .ground,body.pre .tag,body.pre ul,body.pre footer{opacity:0}
+body.pre:not(.placed) h1{opacity:0}
 body.pre .canopy img{animation-play-state:paused}
-body.pre h1 .tn{visibility:hidden}
+@media(max-width:600px){.intro .hi{display:block;margin-bottom:4px}}
 @media(prefers-reduced-motion:reduce){.canopy img{animation:none}}
 @media(prefers-reduced-motion:reduce){.intro *{transition:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -90,7 +93,7 @@ body.pre h1 .tn{visibility:hidden}
 <body class="pre">
 <div class="intro" id="intro">
   <div>
-    <p><span class="hi">Salaam, my name is </span><span class="nm" id="nmIntro">Nawal<img class="leaf" src="img/leaf2.webp" alt="" aria-hidden="true"></span></p>
+    <p><span class="hi">Salaam, my name is </span><span class="ph" id="nmIntro" aria-hidden="true">Nawal<img class="leaf" src="img/leaf2.webp" alt=""></span></p>
     <button class="enter" id="enter">enter site</button>
   </div>
 </div>
@@ -375,33 +378,39 @@ body.pre h1 .tn{visibility:hidden}
 </script>
 <script>
 {
-  // Welcome screen: "enter site" starts the audio (via the page's first-click listener),
-  // fades the greeting, and glides the name from the centre into its place on the page.
-  const intro = document.getElementById('intro'), from = document.getElementById('nmIntro'), to = document.getElementById('nmTarget');
+  // Welcome screen. The page's own "Nawal" is shifted onto the greeting's placeholder while the
+  // rest of the page is hidden; "enter site" starts the audio (via the page's first-click
+  // listener), fades the greeting, glides that same name home and fades the page in around it.
+  const intro = document.getElementById('intro'), ph = document.getElementById('nmIntro'), tn = document.getElementById('nmTarget');
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let done = false;
-  const finish = () => { document.body.classList.remove('pre'); intro.remove(); };
-  let landed = false;
-  const land = () => {
-    if (landed) return; landed = true;
-    document.body.classList.remove('pre');
-    intro.classList.add('out');
-    from.style.visibility = 'hidden';
-    setTimeout(() => intro.remove(), 750);
+  let entered = false;
+  const offset = () => {
+    tn.style.transform = '';
+    const a = ph.getBoundingClientRect(), b = tn.getBoundingClientRect();
+    const sc = a.height / b.height;
+    return `translate(${(a.left - b.left).toFixed(1)}px,${(a.top - b.top).toFixed(1)}px) scale(${sc.toFixed(4)})`;
   };
+  const place = () => { if (!entered) { tn.style.transform = offset(); document.body.classList.add('placed'); } };
+  place();
+  if (document.fonts) document.fonts.ready.then(place);
+  addEventListener('load', place);
+  addEventListener('resize', place);
+  const finish = () => { tn.style.transform = ''; document.body.classList.remove('pre'); intro.remove(); };
   document.getElementById('enter').addEventListener('click', () => {
-    if (done) return; done = true;
+    if (entered) return;
+    entered = true;
     if (still) { finish(); return; }
     intro.classList.add('go');
-    const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
-    const sc = b.height / a.height;
+    const fromT = tn.style.transform;
     setTimeout(() => {
-      from.animate([
-        {transform: 'none'},
-        {transform: `translate(${b.left - a.left}px,${b.top - a.top}px) scale(${sc})`}
-      ], {duration: 1100, easing: 'cubic-bezier(.65,0,.25,1)', fill: 'forwards'}).onfinish = land;
+      const anim = tn.animate([{transform: fromT}, {transform: 'translate(0,0) scale(1)'}],
+        {duration: 1200, easing: 'cubic-bezier(.65,0,.25,1)'});
+      tn.style.transform = '';
+      setTimeout(() => document.body.classList.remove('pre'), 750);
+      const end = () => intro.remove();
+      anim.onfinish = end;
+      setTimeout(end, 2000);
     }, 350);
-    setTimeout(land, 2600); // safety net if the animation never reports finishing
   });
 }
 </script>
