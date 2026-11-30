@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causes · Nawal Khokhar</title>
+<meta name="description" content="The causes Nawal Khokhar cares about: digital ethics and privacy, and mental health in the Muslim community.">
+<link rel="canonical" href="https://nawalkhokhar.com/causes">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Causes · Nawal Khokhar">
+<meta property="og:description" content="Causes I care about, and the people doing the work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Same paper, ink and type as the hub. One readable column; each cause is a short note
+   with a hand-drawn leaf, a few lines in my words, and the organisations I'd send you to. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfbf7,#16201a);
+  --ink:light-dark(#22362a,#e9efe6);
+  --green:light-dark(#3d5a40,#a7c4a0);
+  --soft:light-dark(#7d8c7f,#7f9282);
+  --line:light-dark(#d9e1d6,#2c3a30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Spectral,Georgia,serif;
+  min-height:100svh;padding:clamp(28px,7vh,72px) 20px calc(clamp(28px,6vh,56px) + 44px) clamp(24px,10vw,170px)}
+main{position:relative;z-index:2;max-width:600px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:2px}
+.u{text-decoration:none;background:linear-gradient(var(--green),var(--green)) 0 100%/0 1px no-repeat;transition:background-size .25s,color .2s}
+.u:hover,.u:focus-visible{color:var(--green);background-size:100% 1px}
+
+.back{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:15px;color:var(--soft);letter-spacing:.02em}
+.back span{transition:translate .25s}
+.back:hover span{translate:-3px 0}
+.leaf{height:.42em;width:auto;margin-left:.05em;vertical-align:baseline;transform:rotate(58deg);transform-origin:50% 100%}
+h1{font-weight:600;font-size:clamp(40px,7vw,56px);line-height:1.05;margin:clamp(14px,3vh,28px) 0 0;letter-spacing:-.01em}
+.tag{margin:10px 0 0;color:var(--green);font-size:15px;letter-spacing:.02em}
+
+section{margin-top:clamp(40px,8vh,72px);padding-top:clamp(28px,5vh,40px);border-top:1px solid var(--line)}
+.num{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px;letter-spacing:.12em}
+.num img{height:26px;width:auto;rotate:var(--r,20deg)}
+h2{font-weight:600;font-size:clamp(25px,4vw,31px);line-height:1.15;margin:12px 0 14px;letter-spacing:-.005em;text-wrap:balance}
+section p{margin:0;text-wrap:pretty}
+h3{margin:26px 0 8px;font-weight:400;font-style:italic;font-size:15px;color:var(--green);letter-spacing:.01em}
+.orgs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.orgs a{font-size:18px}
+.orgs a::after{content:"↗";font-size:.7em;margin-left:.3em;color:var(--soft);vertical-align:.25em}
+.orgs small{display:block;font-size:14px;color:var(--soft);line-height:1.45}
+
+footer{margin-top:clamp(48px,9vh,80px);font-size:13px;color:var(--soft)}
+footer .dot{padding:0 .6em}
+footer .credit{font-style:italic;white-space:nowrap}
+.birds{font:inherit;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.birds:hover{color:var(--green)}
+@media(max-width:600px){footer .d2{display:none}footer .birds{display:block}}
+
+/* Hand-drawn leaves: a bed along the bottom, a few drifting down, a trail behind the mouse */
+.ground{position:fixed;left:0;right:0;bottom:0;height:44px;pointer-events:none;z-index:0}
+.lf{position:fixed;left:0;top:0;pointer-events:none;z-index:1;will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ground" id="ground" aria-hidden="true"></div>
+<main>
+  <a class="back u" href="./#home"><span aria-hidden="true">←</span> Nawal<img class="leaf" src="img/leaf2.webp" alt="" aria-hidden="true"></a>
+  <h1>Causes</h1>
+  <!-- DRAFT COPY: placeholder words until Nawal writes their own. -->
+  <p class="tag">what I care about, and the people doing the work</p>
+
+  <section id="digital-ethics">
+    <div class="num"><img src="img/leaf2.webp" alt="" style="--r:-24deg">01</div>
+    <h2>Digital ethics, privacy &amp; tech oligarchy</h2>
+    <p>A handful of companies now decide what we see, what we can say and what is known about us. As a technologist I believe privacy is a right, that technology should answer to the people it shapes, and that power this concentrated should not go unchecked.</p>
+    <h3>Organisations I'd point you to</h3>
+    <ul class="orgs">
+      <li><a class="u" href="https://www.eff.org/" target="_blank" rel="noopener">Electronic Frontier Foundation</a><small>Defending privacy, free expression and innovation online.</small></li>
+      <li><a class="u" href="https://epic.org/" target="_blank" rel="noopener">EPIC</a><small>Electronic Privacy Information Center: research and policy on privacy and AI.</small></li>
+      <li><a class="u" href="https://www.openmarketsinstitute.org/" target="_blank" rel="noopener">Open Markets Institute</a><small>Challenging monopoly power, including Big Tech.</small></li>
+      <li><a class="u" href="https://ainowinstitute.org/" target="_blank" rel="noopener">AI Now Institute</a><small>Research on the social impact and concentrated power of AI.</small></li>
+    </ul>
+  </section>
+
+  <section id="mental-health">
+    <div class="num"><img src="img/leaf3.webp" alt="" style="--r:12deg">02</div>
+    <h2>Mental health in the Muslim community</h2>
+    <p>Too many of us carry anxiety, grief and depression quietly, because of stigma or because care doesn't understand our faith. I want support that honours both deen and psychology to be normal, affordable and easy to find.</p>
+    <h3>Organisations I'd point you to</h3>
+    <ul class="orgs">
+      <li><a class="u" href="https://muslimmentalhealth.com/" target="_blank" rel="noopener">Institute for Muslim Mental Health</a><small>A directory of Muslim therapists, plus research and education.</small></li>
+      <li><a class="u" href="https://khalilcenter.com/" target="_blank" rel="noopener">Khalil Center</a><small>Faith-integrated counselling and psychology.</small></li>
+      <li><a class="u" href="https://www.naseeha.org/" target="_blank" rel="noopener">Naseeha</a><small>A free, confidential helpline for Muslim youth and adults.</small></li>
+      <li><a class="u" href="https://muslimwellness.com/" target="_blank" rel="noopener">Muslim Wellness Foundation</a><small>Reducing stigma around mental health and addiction.</small></li>
+    </ul>
+  </section>
+
+  <footer>© <span id="yr">2026</span> Nawal Khokhar<span class="dot">·</span><em class="credit">all art hand-drawn by me</em><span class="dot d2">·</span><button id="birds" class="birds" aria-pressed="false">play audio</button></footer>
+</main>
+<script>
+{
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const LEAVES = ['img/leaf1.webp', 'img/leaf2.webp', 'img/leaf3.webp'];
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const ground = document.getElementById('ground');
+  const MAX = 70, piled = [];
+  const make = size => {
+    const el = document.createElement('img');
+    el.className = 'lf'; el.alt = ''; el.src = pick(LEAVES);
+    el.style.height = size + 'px';
+    return el;
+  };
+  const rest = (el, x, size, rot) => {
+    const y = innerHeight - size * .8 - Math.random() * 22;
+    el.style.transform = `translate(${x}px,${y}px) rotate(${rot}deg)`;
+    el.style.opacity = .7 + Math.random() * .3;
+    el.dataset.x = x; el.dataset.s = size; el.dataset.r = rot;
+    piled.push(el);
+    if (piled.length > MAX) {
+      const old = piled.shift();
+      old.animate([{opacity: old.style.opacity}, {opacity: 0}], {duration: 600}).onfinish = () => old.remove();
+    }
+  };
+  const bed = Math.round(innerWidth / 34);
+  for (let i = 0; i < bed; i++) {
+    const size = 18 + Math.random() * 12, el = make(size);
+    ground.appendChild(el);
+    rest(el, Math.random() * (innerWidth - size), size, 50 + Math.random() * 80 * (Math.random() < .5 ? 1 : -1) + (Math.random() < .5 ? 180 : 0));
+  }
+  addEventListener('resize', () => {
+    for (const el of piled) {
+      const sz = +el.dataset.s, x = Math.min(+el.dataset.x, innerWidth - sz);
+      el.style.transform = `translate(${x}px,${innerHeight - sz * .8 - Math.random() * 22}px) rotate(${el.dataset.r}deg)`;
+    }
+  });
+
+  let falling = 0;
+  const fall = (x, y, size, r0) => {
+    falling++;
+    const el = make(size);
+    ground.appendChild(el);
+    const endX = Math.max(0, Math.min(innerWidth - size, x + (Math.random() - .5) * 140));
+    const endY = innerHeight - size * .8 - Math.random() * 22;
+    const r1 = r0 + (Math.random() - .5) * 540;
+    const sway = (Math.random() < .5 ? -1 : 1) * (20 + Math.random() * 30);
+    el.animate([
+      {transform: `translate(${x}px,${y}px) rotate(${r0}deg) scale(.6)`, opacity: 0},
+      {transform: `translate(${x}px,${y + 6}px) rotate(${r0 + 20}deg) scale(1)`, opacity: 1, offset: .08},
+      {transform: `translate(${x + sway}px,${y + (endY - y) * .35}px) rotate(${(r0 + r1) / 2}deg)`, offset: .4},
+      {transform: `translate(${(x + endX) / 2 - sway}px,${y + (endY - y) * .7}px) rotate(${r1 - 30}deg)`, offset: .72},
+      {transform: `translate(${endX}px,${endY}px) rotate(${r1}deg)`, opacity: .9}
+    ], {duration: 1800 + Math.max(0, endY - y) * 3, easing: 'ease-in-out'}).onfinish = () => { falling--; rest(el, endX, size, r1); };
+  };
+
+  if (!still) {
+    if (matchMedia('(pointer:fine)').matches) {
+      let lx = -99, ly = -99;
+      addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        if (Math.hypot(e.clientX - lx, e.clientY - ly) < 38 || falling > 20) return;
+        lx = e.clientX; ly = e.clientY;
+        const size = 18 + Math.random() * 12;
+        fall(lx - size / 2, ly - size / 2, size, Math.random() * 360);
+      }, {passive: true});
+    }
+    // Now and then a leaf drifts down from above, on the right side, away from the text
+    const drop = () => {
+      const size = 20 + Math.random() * 12;
+      const x = innerWidth * (innerWidth > 900 ? .62 + Math.random() * .34 : .1 + Math.random() * .8);
+      fall(x, -size, size, Math.random() * 360);
+      setTimeout(drop, 3000 + Math.random() * 4000);
+    };
+    setTimeout(drop, 1500);
+  }
+}
+</script>
+<script>
+{
+  // Birdsong carries over from the hub: it starts on the first click or key press unless muted there.
+  const btn = document.getElementById('birds');
+  const rec = new Audio('audio/birds.mp3');
+  rec.loop = true; rec.preload = 'auto'; rec.volume = 0;
+  let on = false, fadeT;
+  const save = v => { try { localStorage.setItem('birds', v); } catch (e) {} };
+  const muted = () => { try { return localStorage.getItem('birds') === 'off'; } catch (e) { return false; } };
+  const fade = to => {
+    clearInterval(fadeT);
+    fadeT = setInterval(() => {
+      rec.volume = Math.max(0, Math.min(to || 1, rec.volume + (to > rec.volume ? .02 : -.04)));
+      if ((to > 0 && rec.volume >= to) || (to === 0 && rec.volume <= 0)) { clearInterval(fadeT); if (to === 0) rec.pause(); }
+    }, 60);
+  };
+  const start = () => {
+    if (on) return;
+    on = true;
+    rec.play().then(() => fade(.55)).catch(() => { on = false; });
+    btn.textContent = 'mute audio'; btn.setAttribute('aria-pressed', 'true');
+  };
+  const stop = () => {
+    on = false; fade(0);
+    btn.textContent = 'play audio'; btn.setAttribute('aria-pressed', 'false');
+  };
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    if (on) { stop(); save('off'); } else { start(); save('on'); }
+  });
+  if (!muted()) {
+    const first = e => { if (e.target === btn) return; removeEventListener('pointerdown', first); removeEventListener('keydown', first); if (!muted()) start(); };
+    addEventListener('pointerdown', first);
+    addEventListener('keydown', first);
+  }
+}
+</script>
+</body>
+</html>
