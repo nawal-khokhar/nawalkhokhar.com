@@ -304,8 +304,8 @@ main{position:relative;z-index:2}
   // A real recording at audio/birds.mp3 is used when present; otherwise the synthesised birds play.
   const rec = new Audio('audio/birds.mp3');
   rec.loop = true; rec.preload = 'auto'; rec.volume = 0;
-  let hasRec = false;
-  rec.addEventListener('canplaythrough', () => { hasRec = true; }, {once: true});
+  let hasRec = true;
+  rec.addEventListener('error', () => { hasRec = false; }, {once: true});
   let fadeT;
   const fadeRec = to => {
     clearInterval(fadeT);
@@ -320,7 +320,7 @@ main{position:relative;z-index:2}
     if (on) return;
     if (hasRec) {
       on = true;
-      rec.play().then(() => fadeRec(.55)).catch(() => {});
+      rec.play().then(() => fadeRec(.55)).catch(() => { hasRec = false; on = false; start(); });
       btn.textContent = 'mute audio'; btn.setAttribute('aria-pressed', 'true');
       return;
     }
