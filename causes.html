@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Causes · Nawal Khokhar</title>
-<meta name="description" content="The causes Nawal Khokhar cares about: digital ethics and privacy, and mental health in the Muslim community.">
+<meta name="description" content="The causes Nawal Khokhar cares about: digital ethics, privacy, and tech oligarchy, and mental health in the Muslim community.">
 <link rel="canonical" href="https://nawalkhokhar.com/causes">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Causes · Nawal Khokhar">
-<meta property="og:description" content="Causes I care about, and the people doing the work.">
+<meta property="og:description" content="Causes I care about, and what I do about them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -47,11 +47,20 @@ section{margin-top:clamp(40px,8vh,72px);padding-top:clamp(28px,5vh,40px);border-
 .num img{height:26px;width:auto;rotate:var(--r,20deg)}
 h2{font-weight:600;font-size:clamp(25px,4vw,31px);line-height:1.15;margin:12px 0 14px;letter-spacing:-.005em;text-wrap:balance}
 section p{margin:0;text-wrap:pretty}
-h3{margin:26px 0 8px;font-weight:400;font-style:italic;font-size:15px;color:var(--green);letter-spacing:.01em}
+h3{margin:30px 0 8px;font-weight:400;font-style:italic;font-size:15px;color:var(--green);letter-spacing:.01em}
 .orgs{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .orgs a{font-size:18px}
 .orgs a::after{content:"↗";font-size:.7em;margin-left:.3em;color:var(--soft);vertical-align:.25em}
 .orgs small{display:block;font-size:14px;color:var(--soft);line-height:1.45}
+.empty{color:var(--soft);opacity:.85}
+.soon{font-size:11px;letter-spacing:.04em;margin-left:.4em;white-space:nowrap}
+.alts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:baseline}
+.alts li{display:contents}
+.alts li>span{color:var(--soft);font-size:15px;text-decoration:line-through;text-decoration-color:var(--line)}
+.alts li>span::after{content:"→";text-decoration:none;display:inline-block;margin-left:10px;color:var(--soft)}
+.alts em{font-style:normal}
+.alts a{font-size:18px}
+.alts small{font-size:13px;color:var(--soft)}
 
 footer{margin-top:clamp(48px,9vh,80px);font-size:13px;color:var(--soft)}
 footer .dot{padding:0 .6em}
@@ -71,33 +80,59 @@ footer .credit{font-style:italic;white-space:nowrap}
 <main>
   <a class="back u" href="./#home"><span aria-hidden="true">←</span> Nawal<img class="leaf" src="img/leaf2.webp" alt="" aria-hidden="true"></a>
   <h1>Causes</h1>
-  <!-- DRAFT COPY: placeholder words until Nawal writes their own. -->
-  <p class="tag">what I care about, and the people doing the work</p>
+  <!-- DRAFT COPY: paragraphs are placeholders until Nawal writes their own.
+       A topic marked <span class="soon">soon</span> shows as greyed out, like the hub's WIP links.
+       To fill one in, replace that <p class="empty"> line with your own text or a <ul class="orgs"> list. -->
+  <p class="tag">what I care about, and what I do about it</p>
 
   <section id="digital-ethics">
     <div class="num"><img src="img/leaf2.webp" alt="" style="--r:-24deg">01</div>
-    <h2>Digital ethics, privacy &amp; tech oligarchy</h2>
-    <p>A handful of companies now decide what we see, what we can say and what is known about us. As a technologist I believe privacy is a right, that technology should answer to the people it shapes, and that power this concentrated should not go unchecked.</p>
-    <h3>Organisations I'd point you to</h3>
-    <ul class="orgs">
-      <li><a class="u" href="https://www.eff.org/" target="_blank" rel="noopener">Electronic Frontier Foundation</a><small>Defending privacy, free expression and innovation online.</small></li>
-      <li><a class="u" href="https://epic.org/" target="_blank" rel="noopener">EPIC</a><small>Electronic Privacy Information Center: research and policy on privacy and AI.</small></li>
-      <li><a class="u" href="https://www.openmarketsinstitute.org/" target="_blank" rel="noopener">Open Markets Institute</a><small>Challenging monopoly power, including Big Tech.</small></li>
-      <li><a class="u" href="https://ainowinstitute.org/" target="_blank" rel="noopener">AI Now Institute</a><small>Research on the social impact and concentrated power of AI.</small></li>
+    <h2>Digital ethics, privacy, &amp; tech oligarchy</h2>
+    <p>A handful of companies now decide what we see, what we can say, and what is known about us. I believe privacy is a right, and that the best way to push back is to quietly stop depending on them. Here's how I'm doing that, and how you can too.</p>
+
+    <h3>Self-hosting</h3>
+    <p class="empty">Running my own services at home instead of renting them from big tech. <span class="soon">soon</span></p>
+
+    <h3>Divesting from money-hungry companies</h3>
+    <p class="empty">Where I've moved my money, data, and time, and why. <span class="soon">soon</span></p>
+
+    <h3>Alternatives to big tech</h3>
+    <!-- Suggestions to start from: keep, swap, or remove any row. -->
+    <ul class="alts">
+      <li><span>Gmail</span><em><a class="u" href="https://proton.me/mail" target="_blank" rel="noopener">Proton Mail</a></em></li>
+      <li><span>Chrome</span><em><a class="u" href="https://www.mozilla.org/firefox/" target="_blank" rel="noopener">Firefox</a></em></li>
+      <li><span>Google Search</span><em><a class="u" href="https://duckduckgo.com/" target="_blank" rel="noopener">DuckDuckGo</a></em></li>
+      <li><span>WhatsApp</span><em><a class="u" href="https://signal.org/" target="_blank" rel="noopener">Signal</a></em></li>
+      <li><span>Google Photos</span><em><a class="u" href="https://immich.app/" target="_blank" rel="noopener">Immich</a> <small>(self-hosted)</small></em></li>
+      <li><span>Google Drive</span><em><a class="u" href="https://nextcloud.com/" target="_blank" rel="noopener">Nextcloud</a> <small>(self-hosted)</small></em></li>
     </ul>
+
+    <h3>Ways to fight back</h3>
+    <ul class="orgs">
+      <li><a class="u" href="https://www.eff.org/" target="_blank" rel="noopener">Electronic Frontier Foundation</a><small>Defending privacy and free expression online, with guides to protect yourself.</small></li>
+      <li><a class="u" href="https://www.fightforthefuture.org/" target="_blank" rel="noopener">Fight for the Future</a><small>Campaigns you can join against surveillance and Big Tech overreach.</small></li>
+      <li><a class="u" href="https://www.openmarketsinstitute.org/" target="_blank" rel="noopener">Open Markets Institute</a><small>Challenging monopoly power, including Big Tech.</small></li>
+    </ul>
+
+    <h3>Links &amp; videos I find helpful</h3>
+    <p class="empty">A running list of what's taught me the most. <span class="soon">soon</span></p>
+
+    <h3>Creators worth following</h3>
+    <p class="empty">People making genuinely useful content on privacy and tech. <span class="soon">soon</span></p>
   </section>
 
   <section id="mental-health">
     <div class="num"><img src="img/leaf3.webp" alt="" style="--r:12deg">02</div>
     <h2>Mental health in the Muslim community</h2>
-    <p>Too many of us carry anxiety, grief and depression quietly, because of stigma or because care doesn't understand our faith. I want support that honours both deen and psychology to be normal, affordable and easy to find.</p>
-    <h3>Organisations I'd point you to</h3>
+    <p>Too many of us carry anxiety, grief, and depression quietly, because of stigma or because care doesn't understand our faith. As someone who has been diagnosed, I want to share what has actually helped me.</p>
+
+    <h3>Where to find support</h3>
     <ul class="orgs">
-      <li><a class="u" href="https://muslimmentalhealth.com/" target="_blank" rel="noopener">Institute for Muslim Mental Health</a><small>A directory of Muslim therapists, plus research and education.</small></li>
       <li><a class="u" href="https://khalilcenter.com/" target="_blank" rel="noopener">Khalil Center</a><small>Faith-integrated counselling and psychology.</small></li>
-      <li><a class="u" href="https://www.naseeha.org/" target="_blank" rel="noopener">Naseeha</a><small>A free, confidential helpline for Muslim youth and adults.</small></li>
-      <li><a class="u" href="https://muslimwellness.com/" target="_blank" rel="noopener">Muslim Wellness Foundation</a><small>Reducing stigma around mental health and addiction.</small></li>
     </ul>
+
+    <h3>Strategies I use</h3>
+    <p class="empty">What helps me day to day, in my own words. <span class="soon">soon</span></p>
   </section>
 
   <footer>© <span id="yr">2026</span> Nawal Khokhar<span class="dot">·</span><em class="credit">all art hand-drawn by me</em><span class="dot d2">·</span><button id="birds" class="birds" aria-pressed="false">play audio</button></footer>
