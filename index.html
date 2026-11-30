@@ -83,7 +83,7 @@ main{position:relative;z-index:2}
   <h1>Nawal<img class="leaf" src="img/leaf2.webp" alt="" aria-hidden="true"></h1>
   <p class="tag">artist<span>·</span>activist<span>·</span>technologist</p>
   <ul id="links"></ul>
-  <footer>© <span id="yr">2026</span> Nawal Khokhar<span class="dot">·</span><button id="birds" class="birds" aria-pressed="false">birdsong on</button></footer>
+  <footer>© <span id="yr">2026</span> Nawal Khokhar<span class="dot">·</span><button id="birds" class="birds" aria-pressed="false">play audio</button></footer>
 </main>
 <script>
 {
@@ -301,20 +301,42 @@ main{position:relative;z-index:2}
   };
   const pick = a => a[Math.floor(Math.random() * a.length)];
 
+  // A real recording at audio/birds.mp3 is used when present; otherwise the synthesised birds play.
+  const rec = new Audio('audio/birds.mp3');
+  rec.loop = true; rec.preload = 'auto'; rec.volume = 0;
+  let hasRec = false;
+  rec.addEventListener('canplaythrough', () => { hasRec = true; }, {once: true});
+  let fadeT;
+  const fadeRec = to => {
+    clearInterval(fadeT);
+    fadeT = setInterval(() => {
+      const v = rec.volume + (to > rec.volume ? .02 : -.04);
+      rec.volume = Math.max(0, Math.min(to, v));
+      if ((to > 0 && rec.volume >= to) || (to === 0 && rec.volume <= 0)) { clearInterval(fadeT); if (to === 0) rec.pause(); }
+    }, 60);
+  };
+
   const start = () => {
     if (on) return;
+    if (hasRec) {
+      on = true;
+      rec.play().then(() => fadeRec(.55)).catch(() => {});
+      btn.textContent = 'mute audio'; btn.setAttribute('aria-pressed', 'true');
+      return;
+    }
     if (!ctx) setup();
     ctx.resume();
     on = true;
     out.gain.cancelScheduledValues(ctx.currentTime);
     out.gain.setTargetAtTime(.09, ctx.currentTime, .8);
-    btn.textContent = 'birdsong off'; btn.setAttribute('aria-pressed', 'true');
+    btn.textContent = 'mute audio'; btn.setAttribute('aria-pressed', 'true');
     sing();
   };
   const stop = () => {
     on = false; clearTimeout(timer);
+    if (hasRec) fadeRec(0);
     if (ctx) out.gain.setTargetAtTime(0, ctx.currentTime, .3);
-    btn.textContent = 'birdsong on'; btn.setAttribute('aria-pressed', 'false');
+    btn.textContent = 'play audio'; btn.setAttribute('aria-pressed', 'false');
   };
 
   btn.addEventListener('click', e => {
