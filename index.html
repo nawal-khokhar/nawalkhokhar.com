@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nawal Khokhar</title>
+<meta name="description" content="Nawal Khokhar: artist, activist, technologist.">
+<link rel="canonical" href="https://nawalkhokhar.com/">
+<link rel="icon" href="img/leaf2.webp" type="image/webp">
+<meta property="og:title" content="Nawal Khokhar">
+<meta property="og:description" content="artist · activist · technologist">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, calm, minimal; one screen, nothing extra.
+   IDEA: a hand-pressed paper card with a list of doors on it.
+   PICTURE: Nawal's own hand-drawn tree on the right, leaves filling the canopy and settling on the ground.
+   COLOUR and TYPE: white paper and forest green, sage for greyed-out items; Spectral throughout.
+   LAYOUT: one left column that fits the screen (name, tagline, links, footer); one tree on the right. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfbf7,#16201a);
+  --ink:light-dark(#22362a,#e9efe6);
+  --green:light-dark(#3d5a40,#a7c4a0);
+  --soft:light-dark(#7d8c7f,#7f9282);
+  --line:light-dark(#d9e1d6,#2c3a30);
+  --tile:light-dark(#ffffff,#1c2820);
+  --wip:light-dark(#f1f3ee,#19221c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Spectral,Georgia,serif;
+  min-height:100svh;display:grid;align-items:center;justify-items:start;padding:clamp(20px,5vh,56px) 20px calc(clamp(20px,5vh,56px) + 36px) clamp(24px,10vw,170px)}
+main{width:100%;max-width:460px;text-align:left}
+.leaf{height:.62em;width:auto;margin-left:.12em;vertical-align:.32em;transform:rotate(28deg)}
+h1{font-weight:600;font-size:clamp(40px,7vw,56px);line-height:1.05;margin:0;letter-spacing:-.01em}
+.tag{margin:10px 0 clamp(22px,5vh,40px);color:var(--green);font-size:15px;letter-spacing:.02em}
+.tag span{color:var(--soft);padding:0 .5em}
+ul{list-style:none;margin:0;padding:0;display:grid;justify-items:start;gap:clamp(2px,.8vh,8px)}
+li a,li .off{display:inline-flex;gap:8px;min-height:36px;align-items:center;font-size:18px;text-decoration:none}
+li a{color:var(--ink);background:linear-gradient(var(--green),var(--green)) 0 100%/0 1px no-repeat;transition:background-size .25s,color .2s}
+li a:hover,li a:focus-visible{color:var(--green);background-size:100% 1px}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:2px}
+li .off{color:var(--soft);opacity:.75;cursor:default}
+li .off small{font-size:11px;letter-spacing:.04em;color:var(--soft)}
+footer{margin-top:clamp(22px,5vh,40px);font-size:13px;color:var(--soft)}
+@media(max-height:780px){li a,li .off{min-height:30px}.tag{margin-bottom:18px}footer{margin-top:18px}}
+@media(max-height:680px){li a,li .off{min-height:27px;font-size:17px}}
+.ground{position:fixed;left:0;right:0;bottom:0;height:44px;pointer-events:none;z-index:0}
+main{position:relative;z-index:2}
+.tree{position:fixed;bottom:0;left:calc(clamp(24px,10vw,170px) + 400px);height:108vh;width:auto;aspect-ratio:640/984;pointer-events:none;z-index:0}
+.tree img.trunk{position:absolute;inset:0;width:100%;height:100%}
+.canopy img{position:absolute;transform-origin:50% 90%;translate:-50% -50%}
+.lf{position:fixed;left:0;top:0;pointer-events:none;z-index:1;will-change:transform,opacity}
+@keyframes grow{from{scale:0;opacity:0}to{scale:1;opacity:1}}
+@keyframes sway{from{rotate:var(--r)}to{rotate:calc(var(--r) + 7deg)}}
+.canopy img{animation:grow .7s cubic-bezier(.3,1.4,.5,1) both,sway 3.2s ease-in-out infinite alternate}
+.swing{position:absolute;left:78.6%;top:35.9%;width:17.9%;height:46.6%;margin-left:-8.95%;transform-origin:50% 0;pointer-events:none}
+.swing{display:flex;flex-direction:column;align-items:center}
+.swing .rope{flex:1;width:10%;margin-bottom:-2%;display:block}
+.swing .tire{position:relative;width:100%;height:auto;margin-left:-18%;display:block;pointer-events:auto;cursor:grab;-webkit-user-drag:none;user-select:none}
+@media(max-width:900px){.tree{left:auto;right:-14vw;height:88vh}}
+@media(max-width:600px){.tree{right:-34vw;height:min(58svh,112vw)}}
+@media(prefers-reduced-motion:reduce){.canopy img{animation:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="tree" aria-hidden="true"><img class="trunk" src="img/tree.webp" alt="">
+  <div class="swing" id="swing">
+    <svg class="rope" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0V100" stroke="#c88f75" stroke-width="3.4" vector-effect="non-scaling-stroke"/><path d="M5.6 0V100" stroke="#a8735c" stroke-width="1.2" stroke-dasharray="3 5" vector-effect="non-scaling-stroke" opacity=".8"/></svg>
+    <img class="tire" id="push" src="img/tire.webp" alt="" title="Give it a push">
+  </div>
+  <div class="canopy"></div></div>
+<div class="ground" id="ground" aria-hidden="true"></div>
+<main>
+  <h1>Nawal<img class="leaf" src="img/leaf2.webp" alt="" aria-hidden="true"></h1>
+  <p class="tag">artist<span>·</span>activist<span>·</span>technologist</p>
+  <ul id="links"></ul>
+  <footer>© <span id="yr">2026</span> Nawal Khokhar</footer>
+</main>
+<script>
+{
+  // To turn a WIP item on, paste its link into url. Leave url empty to keep it greyed out.
+  const links = [
+    {name: 'LinkedIn',           url: 'https://www.linkedin.com/in/-nawal-khokhar/'},
+    {name: 'GitHub',             url: 'https://github.com/nawal-khokhar'},
+    {name: 'Instagram',          url: 'https://www.instagram.com/creative.onion/'},
+    {name: 'Fayakun Shop',       url: ''},
+    {name: 'Causes',             url: ''},
+    {name: 'Portfolio',          url: ''},
+    {name: 'Essays',             url: ''},
+    {name: 'Fayakun Podcast',    url: ''},
+    {name: 'Financial Advising', url: ''},
+    {name: 'Blog',               url: ''}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    document.getElementById('links').innerHTML = links.map(l => {
+    return l.url
+      ? `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a></li>`
+      : `<li><span class="off" aria-disabled="true">${esc(l.name)} <small>soon</small></span></li>`;
+  }).join('');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+<script>
+{
+  // Hand-drawn leaves: they fill each tree's canopy, a trail follows the mouse, and fallen leaves settle on the ground.
+  const LEAVES = ['img/leaf1.webp', 'img/leaf2.webp', 'img/leaf3.webp'];
+  // Branch tips on the tree drawing, in pixels of the original 1000x1500 drawing (cropped at 59,68 to 892x1372).
+  const TIPS = [[215,95],[140,195],[75,295],[160,430],[70,490],[170,655],[215,735],[400,130],[465,300],[640,270],[720,185],[840,195],[885,275],[940,395],[900,580],[790,735],[880,420],[300,450],[600,450],[700,520],[250,350],[500,250],[330,300],[780,330]]
+    .map(([x, y]) => [(x - 59) / 892 * 100, (y - 68) / 1372 * 100]);
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const canopyLeaves = [];
+
+  // Canopy shape: overlapping circles [x, y, radius] in the same drawing pixels. Leaves fill the whole shape.
+  const toPct = ([x, y, r]) => [(x - 59) / 892 * 100, (y - 68) / 1372 * 100, r / 892 * 100, r / 1372 * 100];
+  const BLOBS = [[500,330,250],[260,320,190],[750,320,200],[230,540,160],[780,530,160],[500,540,170],
+    [160,240,110],[860,250,110],[400,150,130],[640,150,130],[220,130,100],[810,160,110],[910,420,95],
+    [100,440,100],[340,660,110],[680,660,110],[520,90,90]].map(toPct);
+  const inside = (x, y) => BLOBS.some(([cx, cy, rx, ry]) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1);
+  for (const canopy of document.querySelectorAll('.canopy')) {
+    const pts = [];
+    let guard = 0;
+    while (pts.length < 760 && guard++ < 20000) {
+      const x = -4 + Math.random() * 108, y = -6 + Math.random() * 62;
+      if (inside(x, y)) pts.push([x, y]);
+    }
+    for (let k = 0; k < 140; k++) { const [tx, ty] = pick(TIPS); pts.push([tx + gauss() * 5, ty + gauss() * 4]); }
+    let html = '';
+    pts.forEach(([x, y], i) => {
+      const w = 2.6 + Math.random() * 2.2, r = Math.round(Math.random() * 360);
+      const back = i < 260;
+      const delay = (0.1 + (60 - y) / 60 * 0.4 + Math.random() * 1.2).toFixed(2);
+      const sway = Math.random() < .35;
+      html += `<img src="${back ? 'img/leaf2.webp' : pick(LEAVES)}" alt="" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${w.toFixed(1)}%;--r:${r}deg;rotate:${r}deg;${back ? 'opacity:.9;filter:brightness(.85);' : ''}animation-delay:${delay}s${sway ? ',' + (Math.random() * 3).toFixed(2) + 's' : ';animation-name:grow'}">`;
+    });
+    canopy.innerHTML = html;
+    canopyLeaves.push(...[...canopy.querySelectorAll('img')].slice(260));
+  }
+
+  const ground = document.getElementById('ground');
+  const MAX = 70, piled = [];
+  const make = size => {
+    const el = document.createElement('img');
+    el.className = 'lf'; el.alt = ''; el.src = pick(LEAVES);
+    el.style.height = size + 'px';
+    return el;
+  };
+  const rest = (el, x, size, rot) => {
+    const y = innerHeight - size * .8 - Math.random() * 22;
+    el.style.transform = `translate(${x}px,${y}px) rotate(${rot}deg)`;
+    el.style.opacity = .7 + Math.random() * .3;
+    el.dataset.x = x; el.dataset.s = size; el.dataset.r = rot;
+    piled.push(el);
+    if (piled.length > MAX) {
+      const old = piled.shift();
+      old.animate([{opacity: old.style.opacity}, {opacity: 0}], {duration: 600}).onfinish = () => old.remove();
+    }
+  };
+  const bed = Math.round(innerWidth / 34);
+  for (let i = 0; i < bed; i++) {
+    const size = 18 + Math.random() * 12, el = make(size);
+    ground.appendChild(el);
+    rest(el, Math.random() * (innerWidth - size), size, 50 + Math.random() * 80 * (Math.random() < .5 ? 1 : -1) + (Math.random() < .5 ? 180 : 0));
+  }
+  addEventListener('resize', () => {
+    for (const el of piled) {
+      const sz = +el.dataset.s, x = Math.min(+el.dataset.x, innerWidth - sz);
+      el.style.transform = `translate(${x}px,${innerHeight - sz * .8 - Math.random() * 22}px) rotate(${el.dataset.r}deg)`;
+    }
+  });
+
+  let falling = 0;
+  const fall = (x, y, size, r0) => {
+    falling++;
+    const el = make(size);
+    ground.appendChild(el);
+    const endX = Math.max(0, Math.min(innerWidth - size, x + (Math.random() - .5) * 140));
+    const endY = innerHeight - size * .8 - Math.random() * 22;
+    const r1 = r0 + (Math.random() - .5) * 540;
+    const sway = (Math.random() < .5 ? -1 : 1) * (20 + Math.random() * 30);
+    el.animate([
+      {transform: `translate(${x}px,${y}px) rotate(${r0}deg) scale(.6)`, opacity: 0},
+      {transform: `translate(${x}px,${y + 6}px) rotate(${r0 + 20}deg) scale(1)`, opacity: 1, offset: .08},
+      {transform: `translate(${x + sway}px,${y + (endY - y) * .35}px) rotate(${(r0 + r1) / 2}deg)`, offset: .4},
+      {transform: `translate(${(x + endX) / 2 - sway}px,${y + (endY - y) * .7}px) rotate(${r1 - 30}deg)`, offset: .72},
+      {transform: `translate(${endX}px,${endY}px) rotate(${r1}deg)`, opacity: .9}
+    ], {duration: 1800 + Math.max(0, endY - y) * 3, easing: 'ease-in-out'}).onfinish = () => { falling--; rest(el, endX, size, r1); };
+  };
+
+
+  // Tire swing: a gentle pendulum; click or tap the tire to give it a push.
+  {
+    const sw = document.getElementById('swing');
+    // Wind: a slight lean plus a small sway whose strength rises and falls in slow, irregular gusts.
+    let push = 0, t = 0, last = performance.now();
+    const tick = now => {
+      const dt = Math.min(50, now - last) / 1000; last = now; t += dt;
+      push *= Math.exp(-dt / 3);
+      const gust = Math.max(0, .5 + .5 * Math.sin(t * .29) * Math.sin(t * .13 + 2));
+      const a = .7 * gust + (.5 + 1.3 * gust) * Math.sin(t * 1.7) + .25 * Math.sin(t * 3.3 + 1) + push * Math.sin(t * 2.1);
+      sw.style.transform = `rotate(${a.toFixed(2)}deg)`;
+      requestAnimationFrame(tick);
+    };
+    if (!still) requestAnimationFrame(tick);
+    document.getElementById('push').addEventListener('pointerdown', () => { push = Math.min(push + 10, 20); });
+  }
+  if (!still) {
+    // Mouse trail
+    if (matchMedia('(pointer:fine)').matches) {
+      let lx = -99, ly = -99;
+      addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        if (Math.hypot(e.clientX - lx, e.clientY - ly) < 38 || falling > 20) return;
+        lx = e.clientX; ly = e.clientY;
+        const size = 18 + Math.random() * 12;
+        fall(lx - size / 2, ly - size / 2, size, Math.random() * 360);
+      }, {passive: true});
+    }
+    // Now and then a leaf drops from a tree
+    const drop = () => {
+      const src = pick(canopyLeaves);
+      if (src) {
+        const b = src.getBoundingClientRect();
+        if (b.width) fall(b.left, b.top, Math.max(18, b.height), Math.random() * 360);
+      }
+      setTimeout(drop, 2500 + Math.random() * 3500);
+    };
+    setTimeout(drop, 2500);
+  }
+}
+</script>
+</body>
+</html>
