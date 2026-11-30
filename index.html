@@ -48,6 +48,8 @@ li .off{color:var(--soft);opacity:.75;cursor:default}
 li .off small{font-size:11px;letter-spacing:.04em;color:var(--soft)}
 footer{margin-top:clamp(22px,5vh,40px);font-size:13px;color:var(--soft)}
 footer .dot{padding:0 .6em}
+footer .credit{font-style:italic;white-space:nowrap}
+@media(max-width:600px){footer .d2{display:none}footer .birds{display:block}}
 .birds{font:inherit;color:inherit;background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .birds:hover{color:var(--green)}
 @media(max-height:780px){li a,li .off{min-height:30px}.tag{margin-bottom:18px}footer{margin-top:18px}}
@@ -83,7 +85,7 @@ main{position:relative;z-index:2}
   <h1>Nawal<img class="leaf" src="img/leaf2.webp" alt="" aria-hidden="true"></h1>
   <p class="tag">artist<span>·</span>activist<span>·</span>technologist</p>
   <ul id="links"></ul>
-  <footer>© <span id="yr">2026</span> Nawal Khokhar<span class="dot">·</span><button id="birds" class="birds" aria-pressed="false">play audio</button></footer>
+  <footer>© <span id="yr">2026</span> Nawal Khokhar<span class="dot">·</span><em class="credit">all art hand-drawn by me</em><span class="dot d2">·</span><button id="birds" class="birds" aria-pressed="false">play audio</button></footer>
 </main>
 <script>
 {
