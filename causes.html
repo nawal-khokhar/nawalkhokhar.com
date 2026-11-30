@@ -11,7 +11,7 @@
 <link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Causes · Nawal Khokhar">
-<meta property="og:description" content="Causes I care about, and what I do about them.">
+<meta property="og:description" content="How we can change the world, or at least our little corner of it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -43,6 +43,18 @@ h1{font-weight:600;font-size:clamp(40px,7vw,56px);line-height:1.05;margin:clamp(
 .tag{margin:10px 0 0;color:var(--green);font-size:15px;letter-spacing:.02em}
 
 section{margin-top:clamp(40px,8vh,72px);padding-top:clamp(28px,5vh,40px);border-top:1px solid var(--line)}
+/* Tabs between the causes (shown only when scripts run; otherwise both sections simply stack) */
+.tabs{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:clamp(28px,6vh,48px);border-bottom:1px solid var(--line)}
+.tabs[hidden]{display:none}
+.tabs a{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-bottom:-1px;font-size:18px;text-decoration:none;color:var(--soft);border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.tabs a img{height:20px;width:auto;rotate:var(--r);opacity:.45;transition:opacity .2s}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-selected=true]{color:var(--ink);border-bottom-color:var(--green)}
+.tabs a[aria-selected=true] img{opacity:1}
+.tabbed section{margin-top:0;border-top:0;padding-top:clamp(24px,4vh,36px);animation:fadein .35s ease both}
+.tabbed section[hidden]{display:none}
+@keyframes fadein{from{opacity:0;translate:0 6px}}
+.tabbed .num{display:none}
 .num{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13px;letter-spacing:.12em}
 .num img{height:26px;width:auto;rotate:var(--r,20deg)}
 h2{font-weight:600;font-size:clamp(25px,4vw,31px);line-height:1.15;margin:12px 0 14px;letter-spacing:-.005em;text-wrap:balance}
@@ -83,9 +95,14 @@ footer .credit{font-style:italic;white-space:nowrap}
   <!-- DRAFT COPY: paragraphs are placeholders until Nawal writes their own.
        A topic marked <span class="soon">soon</span> shows as greyed out, like the hub's WIP links.
        To fill one in, replace that <p class="empty"> line with your own text or a <ul class="orgs"> list. -->
-  <p class="tag">what I care about, and what I do about it</p>
+  <p class="tag">how we can change the world, or at least our little corner of it</p>
 
-  <section id="digital-ethics">
+  <nav class="tabs" role="tablist" aria-label="Causes" hidden>
+    <a role="tab" href="#digital-ethics" aria-controls="digital-ethics"><img src="img/leaf2.webp" alt="" style="--r:-24deg">Digital ethics</a>
+    <a role="tab" href="#mental-health" aria-controls="mental-health"><img src="img/leaf3.webp" alt="" style="--r:12deg">Mental health</a>
+  </nav>
+
+  <section id="digital-ethics" role="tabpanel">
     <div class="num"><img src="img/leaf2.webp" alt="" style="--r:-24deg">01</div>
     <h2>Digital ethics, privacy, &amp; tech oligarchy</h2>
     <p>A handful of companies now decide what we see, what we can say, and what is known about us. I believe privacy is a right, and that the best way to push back is to quietly stop depending on them. Here's how I'm doing that, and how you can too.</p>
@@ -121,7 +138,7 @@ footer .credit{font-style:italic;white-space:nowrap}
     <p class="empty">People making genuinely useful content on privacy and tech. <span class="soon">soon</span></p>
   </section>
 
-  <section id="mental-health">
+  <section id="mental-health" role="tabpanel">
     <div class="num"><img src="img/leaf3.webp" alt="" style="--r:12deg">02</div>
     <h2>Mental health in the Muslim community</h2>
     <p>Too many of us carry anxiety, grief, and depression quietly, because of stigma or because care doesn't understand our faith. As someone who has been diagnosed, I want to share what has actually helped me.</p>
@@ -137,6 +154,30 @@ footer .credit{font-style:italic;white-space:nowrap}
 
   <footer>© <span id="yr">2026</span> Nawal Khokhar<span class="dot">·</span><em class="credit">all art hand-drawn by me</em><span class="dot d2">·</span><button id="birds" class="birds" aria-pressed="false">play audio</button></footer>
 </main>
+<script>
+{
+  // Tabs: show one cause at a time. The address bar keeps the open tab (#digital-ethics or #mental-health).
+  const nav = document.querySelector('.tabs'), tabs = [...nav.querySelectorAll('a')];
+  const show = (id, focus) => {
+    if (!tabs.some(t => t.hash === '#' + id)) id = tabs[0].hash.slice(1);
+    for (const t of tabs) {
+      const on = t.hash === '#' + id;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.hash.slice(1)).hidden = !on;
+      if (on && focus) t.focus();
+    }
+  };
+  nav.hidden = false; document.body.classList.add('tabbed');
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', t.hash); show(t.hash.slice(1)); });
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; history.replaceState(null, '', n.hash); show(n.hash.slice(1), true); }
+    });
+  });
+  show(location.hash.slice(1));
+}
+</script>
 <script>
 {
   document.getElementById('yr').textContent = new Date().getFullYear();
