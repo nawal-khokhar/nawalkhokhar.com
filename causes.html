@@ -43,6 +43,25 @@ h1{font-weight:600;font-size:clamp(40px,7vw,56px);line-height:1.05;margin:clamp(
 .tag{margin:10px 0 0;color:var(--green);font-size:15px;letter-spacing:.02em}
 
 section{margin-top:clamp(40px,8vh,72px);padding-top:clamp(28px,5vh,40px);border-top:1px solid var(--line)}
+/* Pull quote */
+blockquote{margin:0 0 22px;padding:2px 0 2px 18px;border-left:2px solid var(--green)}
+blockquote p{margin:0;font-size:20px;line-height:1.45;font-style:italic;color:var(--ink)}
+blockquote footer{margin:8px 0 0;font-size:15px;color:var(--green)}
+blockquote footer::before{content:"— "}
+blockquote footer small{display:block;font-size:12.5px;color:var(--soft);letter-spacing:.02em}
+/* Dropdowns */
+.drops{margin-top:clamp(24px,4vh,36px);border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:block;position:relative;padding:14px 32px 14px 0;font-size:18px;line-height:1.35}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:16px;height:22px;margin-top:-11px;background:url(img/leaf2.webp) center/contain no-repeat;rotate:90deg;opacity:.6;transition:rotate .3s,opacity .2s}
+details[open]>summary::after{rotate:180deg;opacity:1}
+summary:hover .t{color:var(--green)}
+summary .t{transition:color .2s}
+summary small{display:block;font-size:14px;font-style:italic;color:var(--soft);margin-top:1px}
+summary .soon{color:var(--soft)}
+details[open]{padding-bottom:22px}
+details[open]>:not(summary){animation:fadein .3s ease both}
 /* Tabs between the causes (shown only when scripts run; otherwise both sections simply stack) */
 .tabs{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:clamp(28px,6vh,48px);border-bottom:1px solid var(--line)}
 .tabs[hidden]{display:none}
@@ -107,36 +126,52 @@ footer .credit{font-style:italic;white-space:nowrap}
   <section id="digital-ethics" role="tabpanel">
     <div class="num"><img src="img/leaf2.webp" alt="" style="--r:-24deg">01</div>
     <h2>Digital ethics, privacy, &amp; tech oligarchy</h2>
-    <p>The battle over ownership of our data is an uphill one, but there's steps we can take to ensure that our thoughts remain our own.</p>
+    <blockquote>
+      <p>“Welcome to 2030. I own nothing, have no privacy, and life has never been better.”</p>
+      <footer>Ida Auken<small>Member of Parliament, Parliament of Denmark</small></footer>
+    </blockquote>
+    <p>Divesting from badly behaving companies is an uphill battle, but I'm committed to collecting the best resources I can find so that you feel a little less lost than I was.</p>
 
-    <h3>Self-hosting</h3>
-    <p class="empty">Running my own services at home instead of renting them from big tech. <span class="soon">soon</span></p>
-
-    <h3>Alternatives to big tech</h3>
-    <!-- Suggestions to start from: keep, swap, or remove any row. -->
-    <ul class="alts">
-      <li><span>Gmail</span><em><a class="u" href="https://proton.me/mail" target="_blank" rel="noopener">Proton Mail</a></em></li>
-      <li><span>Chrome</span><em><a class="u" href="https://www.mozilla.org/firefox/" target="_blank" rel="noopener">Firefox</a> <small>(with a lil tinkering)</small></em></li>
-      <li><span>Google Search</span><em><a class="u" href="https://duckduckgo.com/" target="_blank" rel="noopener">DuckDuckGo</a>, <a class="u" href="https://search.brave.com/" target="_blank" rel="noopener">Brave</a>, &amp; <a class="u" href="https://www.ecosia.org/" target="_blank" rel="noopener">Ecosia</a></em></li>
-      <li><span>WhatsApp</span><em><a class="u" href="https://signal.org/" target="_blank" rel="noopener">Signal</a></em></li>
-      <li><span>Windows</span><em><a class="u" href="https://linuxmint.com/" target="_blank" rel="noopener">Linux (Mint)</a></em></li>
-      <li><span>YouTube</span><em><a class="u" href="https://freetubeapp.io/" target="_blank" rel="noopener">FreeTube</a> <small>(comes with Linux)</small></em></li>
-      <li><span>Microsoft Word</span><em><span class="plain">WordCraft</span></em></li>
-      <li><span>ChatGPT</span><em><span class="plain">Thaura</span> <small>(the real challenge is giving up Claude...)</small></em></li>
-    </ul>
-
-    <h3>Ways to fight back</h3>
-    <ul class="orgs">
-      <li><a class="u" href="https://www.eff.org/" target="_blank" rel="noopener">Electronic Frontier Foundation</a><small>Defending privacy and free expression online, with guides to protect yourself.</small></li>
-      <li><a class="u" href="https://www.fightforthefuture.org/" target="_blank" rel="noopener">Fight for the Future</a><small>Campaigns you can join against surveillance and Big Tech overreach.</small></li>
-      <li><a class="u" href="https://www.openmarketsinstitute.org/" target="_blank" rel="noopener">Open Markets Institute</a><small>Challenging monopoly power, including Big Tech.</small></li>
-    </ul>
-
-    <h3>Links &amp; videos I find helpful</h3>
-    <p class="empty">A running list of what's taught me the most. <span class="soon">soon</span></p>
-
-    <h3>Creators worth following</h3>
-    <p class="empty">People making genuinely useful content on privacy and tech. <span class="soon">soon</span></p>
+    <!-- Dropdowns. To fill one marked "soon", replace its <p class="empty"> line and remove the <span class="soon">soon</span> from its title. -->
+    <div class="drops">
+    <details>
+      <summary><span class="t">Alternatives to big tech companies</span> <small>I add to this list as I find options</small></summary>
+      <ul class="alts">
+        <li><span>Gmail</span><em><a class="u" href="https://proton.me/mail" target="_blank" rel="noopener">Proton Mail</a></em></li>
+        <li><span>Chrome</span><em><a class="u" href="https://www.mozilla.org/firefox/" target="_blank" rel="noopener">Firefox</a> <small>(with a lil tinkering)</small></em></li>
+        <li><span>Google Search</span><em><a class="u" href="https://duckduckgo.com/" target="_blank" rel="noopener">DuckDuckGo</a>, <a class="u" href="https://search.brave.com/" target="_blank" rel="noopener">Brave</a>, &amp; <a class="u" href="https://www.ecosia.org/" target="_blank" rel="noopener">Ecosia</a></em></li>
+        <li><span>WhatsApp</span><em><a class="u" href="https://signal.org/" target="_blank" rel="noopener">Signal</a></em></li>
+        <li><span>Windows</span><em><a class="u" href="https://linuxmint.com/" target="_blank" rel="noopener">Linux (Mint)</a></em></li>
+        <li><span>YouTube</span><em><a class="u" href="https://freetubeapp.io/" target="_blank" rel="noopener">FreeTube</a> <small>(comes with Linux)</small></em></li>
+        <li><span>Microsoft Word</span><em><span class="plain">WordCraft</span></em></li>
+        <li><span>ChatGPT</span><em><span class="plain">Thaura</span> <small>(the real challenge is giving up Claude...)</small></em></li>
+      </ul>
+    </details>
+    <details>
+      <summary><span class="t">Self-hosting guides</span> <span class="soon">soon</span> <small>run your own services instead of renting them</small></summary>
+      <p class="empty">Guides coming soon.</p>
+    </details>
+    <details>
+      <summary><span class="t">Organizations who care</span></summary>
+      <ul class="orgs">
+        <li><a class="u" href="https://www.eff.org/" target="_blank" rel="noopener">Electronic Frontier Foundation</a><small>Defending privacy and free expression online, with guides to protect yourself.</small></li>
+        <li><a class="u" href="https://www.fightforthefuture.org/" target="_blank" rel="noopener">Fight for the Future</a><small>Campaigns you can join against surveillance and Big Tech overreach.</small></li>
+        <li><a class="u" href="https://www.openmarketsinstitute.org/" target="_blank" rel="noopener">Open Markets Institute</a><small>Challenging monopoly power, including Big Tech.</small></li>
+      </ul>
+    </details>
+    <details>
+      <summary><span class="t">Links &amp; videos I find helpful</span> <span class="soon">soon</span></summary>
+      <p class="empty">A running list, coming soon.</p>
+    </details>
+    <details>
+      <summary><span class="t">Products I like</span> <span class="soon">soon</span> <small>if it's free, you're the product</small></summary>
+      <p class="empty">My picks, coming soon.</p>
+    </details>
+    <details>
+      <summary><span class="t">Creators worth following</span> <span class="soon">soon</span> <small>useful content on privacy and tech</small></summary>
+      <p class="empty">A list of people, coming soon.</p>
+    </details>
+    </div>
   </section>
 
   <section id="mental-health" role="tabpanel">
