@@ -117,19 +117,19 @@ body.pre .canopy img{animation-play-state:paused}
   // To turn a WIP item on, paste its link into url. Leave url empty to keep it greyed out.
   const links = [
     // What I make and offer
-    {name: 'Portfolio',          url: ''},
-    {name: 'Fayakun Shop',       url: 'https://fayakun.shop/'},
-    {name: 'Fayakun Podcast',    url: ''},
-    {name: 'Financial Advising', url: ''},
+    {name: 'portfolio',          url: ''},
+    {name: 'fayakun shop',       url: 'https://fayakun.shop/'},
+    {name: 'fayakun podcast',    url: ''},
+    {name: 'financial advising', url: ''},
     // What I write and say
-    {name: 'Blog',               url: 'https://substack.com/@cocobeaned', gap: true},
+    {name: 'blog',               url: 'https://substack.com/@cocobeaned', gap: true},
     //{name: 'Essays',             url: ''},
     // What I support
     //{name: 'Causes',             url: '', gap: true},
     // Where to find me
-    {name: 'LinkedIn',           url: 'https://www.linkedin.com/in/-nawal-khokhar/', gap: true},
-    {name: 'GitHub',             url: 'https://github.com/nawal-khokhar'},
-    {name: 'Instagram',          url: 'https://www.instagram.com/creative.onion/'}
+    {name: 'linkedin',           url: 'https://www.linkedin.com/in/-nawal-khokhar/', gap: true},
+    {name: 'github',             url: 'https://github.com/nawal-khokhar'},
+    {name: 'instagram',          url: 'https://www.instagram.com/creative.onion/'}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     document.getElementById('links').innerHTML = links.map(l => {
