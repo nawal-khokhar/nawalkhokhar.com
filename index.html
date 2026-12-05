@@ -117,19 +117,19 @@ body.pre .canopy img{animation-play-state:paused}
   // To turn a WIP item on, paste its link into url. Leave url empty to keep it greyed out.
   const links = [
     // What I make and offer
-    {name: 'Portfolio',          url: ''},
-    {name: 'Fayakun Shop',       url: 'https://fayakun.shop/'},
-    {name: 'Fayakun Podcast',    url: ''},
-    {name: 'Financial Advising', url: ''},
+    {name: 'portfolio',          url: ''},
+    {name: 'fayakun shop',       url: 'https://fayakun.shop/'},
+    {name: 'fayakun podcast',    url: ''},
+    {name: 'financial advising', url: ''},
     // What I write and say
-    {name: 'Blog',               url: 'https://substack.com/@cocobeaned', gap: true},
-    //{name: 'Essays',             url: ''},
+    {name: 'blog',               url: 'https://substack.com/@cocobeaned', gap: true},
+    //{name: 'essays',             url: ''},
     // What I support
-    //{name: 'Causes',             url: '', gap: true},
+    //{name: 'causes',             url: '', gap: true},
     // Where to find me
-    {name: 'LinkedIn',           url: 'https://www.linkedin.com/in/-nawal-khokhar/', gap: true},
-    {name: 'GitHub',             url: 'https://github.com/nawal-khokhar'},
-    {name: 'Instagram',          url: 'https://www.instagram.com/creative.onion/'}
+    {name: 'linkedin',           url: 'https://www.linkedin.com/in/-nawal-khokhar/', gap: true},
+    {name: 'github',             url: 'https://github.com/nawal-khokhar'},
+    {name: 'instagram',          url: 'https://www.instagram.com/creative.onion/'}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     document.getElementById('links').innerHTML = links.map(l => {
@@ -150,7 +150,7 @@ body.pre .canopy img{animation-play-state:paused}
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const canopyLeaves = [];
+  const canopyLeaves = [], treeLeaves = [];
 
   // Canopy shape: overlapping circles [x, y, radius] in the same drawing pixels. Leaves fill the whole shape.
   const toPct = ([x, y, r]) => [(x - 59) / 892 * 100, (y - 68) / 1372 * 100, r / 892 * 100, r / 1372 * 100];
@@ -175,7 +175,9 @@ body.pre .canopy img{animation-play-state:paused}
       html += `<img src="${back ? 'img/leaf2.webp' : pick(LEAVES)}" alt="" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${w.toFixed(1)}%;--r:${r}deg;rotate:${r}deg;${back ? 'opacity:.9;filter:brightness(.85);' : ''}animation-delay:${delay}s${sway ? ',' + (Math.random() * 3).toFixed(2) + 's' : ';animation-name:grow'}">`;
     });
     canopy.innerHTML = html;
-    canopyLeaves.push(...[...canopy.querySelectorAll('img')].slice(260));
+    const all = [...canopy.querySelectorAll('img')];
+    treeLeaves.push(...all);
+    canopyLeaves.push(...all.slice(260), ...all.slice(0, 260)); // front leaves fall first, the darker back layer last
   }
 
   // Leaf pile: the bottom of the page is split into narrow columns. Each leaf lands on top of
@@ -187,6 +189,8 @@ body.pre .canopy img{animation-play-state:paused}
   const maxH = () => innerWidth < 600 ? Math.min(H() * .09, 60) : Math.min(H() * .2, 160);
   const resetCols = () => { W = innerWidth; cols = new Array(Math.ceil(W / COL) + 1).fill(0); };
   resetCols();
+  // Fallen leaves use the same size as the leaves on the tree.
+  const leafSize = () => { const l = pick(treeLeaves); return (l && (l.offsetHeight || l.offsetWidth * 1.7)) || 22; };
   const make = size => {
     const el = document.createElement('img');
     el.className = 'lf'; el.alt = ''; el.src = pick(LEAVES);
@@ -195,22 +199,27 @@ body.pre .canopy img{animation-play-state:paused}
   };
   // leaves lie mostly flat: about 90 or 270 degrees, with some tilt
   const flat = () => (Math.random() < .5 ? 90 : 270) + (Math.random() - .5) * 70;
-  // Find where a leaf of this size dropped near x will come to rest, and claim that space.
+  // Find where a leaf dropped near x comes to rest. Each leaf sinks a little into the pile so it
+  // overlaps the leaves under it, adds a soft bump to the surface, and the surface is relaxed so
+  // the heap stays a smooth mound with no steps, towers or gaps.
   const claim = (x, size) => {
-    const w = size * .9, cap = maxH();
-    let c = Math.max(0, Math.min(cols.length - 1, Math.round((x + size / 2) / COL)));
-    // roll downhill a little, like a real heap, so piles spread instead of forming towers
-    for (let k = 0; k < 6; k++) {
+    const cap = maxH(), n = cols.length;
+    let c = Math.max(0, Math.min(n - 1, Math.round((x + size / 2) / COL)));
+    for (let k = 0; k < 8; k++) {
       const l = cols[c - 1] ?? Infinity, r = cols[c + 1] ?? Infinity, h = cols[c];
-      if (l < h - 5 && l <= r) c--; else if (r < h - 5) c++; else break;
+      if (l < h - 3 && l <= r) c--; else if (r < h - 3) c++; else break;
     }
-    const span = Math.max(1, Math.round(w / COL / 2));
-    let top = 0;
-    for (let d = -span; d <= span; d++) top = Math.max(top, cols[c + d] ?? 0);
-    if (top >= cap) return null; // this spot is full
-    const thick = size * (.12 + Math.random() * .1);
-    for (let d = -span; d <= span; d++) if (cols[c + d] !== undefined) cols[c + d] = Math.max(cols[c + d], top + thick * (1 - Math.abs(d) / (span + 1) * .6));
-    return {x: c * COL - size / 2, y: size * .38 - top}; // y is measured up from the bottom edge
+    const h = cols[c];
+    if (h >= cap) return null; // this spot is full
+    const landTop = Math.max(0, h - size * (.12 + Math.random() * .12));
+    const sigma = size * .55, amp = size * (.06 + Math.random() * .04), R = Math.ceil(sigma * 2.5 / COL);
+    for (let d = -R; d <= R; d++) if (c + d >= 0 && c + d < n) cols[c + d] += amp * Math.exp(-((d * COL) ** 2) / (2 * sigma * sigma));
+    const lo = Math.max(0, c - R - 12), hi = Math.min(n - 1, c + R + 12);
+    for (let pass = 0; pass < 4; pass++) for (let k = lo; k < hi; k++) {
+      const diff = cols[k] - cols[k + 1];
+      if (Math.abs(diff) > 4) { const m = (Math.abs(diff) - 4) / 2 * Math.sign(diff); cols[k] -= m; cols[k + 1] += m; }
+    }
+    return {x: c * COL - size / 2 + (Math.random() - .5) * COL, y: size * .38 - landTop}; // y is measured up from the bottom edge
   };
   const settle = (el, spot, size, rot) => {
     el.style.transform = `translate(${spot.x}px,${spot.y}px) rotate(${rot}deg)`;
@@ -223,7 +232,7 @@ body.pre .canopy img{animation-play-state:paused}
   // a thin layer to start with
   const bed = Math.round(innerWidth / 26);
   for (let i = 0; i < bed; i++) {
-    const size = 18 + Math.random() * 12, el = make(size), spot = claim(Math.random() * innerWidth, size);
+    const size = leafSize(), el = make(size), spot = claim(Math.random() * innerWidth, size);
     if (!spot) continue;
     ground.appendChild(el);
     settle(el, spot, size, flat());
@@ -243,7 +252,7 @@ body.pre .canopy img{animation-play-state:paused}
   });
 
   let falling = 0;
-  const fall = (x, vy, size, r0) => {
+  const fall = (x, vy, size, r0, fromTree) => {
     falling++;
     const y = vy - (H() - size); // leaves are anchored to the bottom edge
     const el = make(size);
@@ -254,7 +263,7 @@ body.pre .canopy img{animation-play-state:paused}
     const r1 = flat() + 360 * Math.round((Math.random() - .5) * 2);
     const sway = (Math.random() < .5 ? -1 : 1) * (20 + Math.random() * 30);
     el.animate([
-      {transform: `translate(${x}px,${y}px) rotate(${r0}deg) scale(.6)`, opacity: 0},
+      {transform: `translate(${x}px,${y}px) rotate(${r0}deg) scale(${fromTree ? 1 : .6})`, opacity: fromTree ? 1 : 0},
       {transform: `translate(${x}px,${y + 6}px) rotate(${r0 + 20}deg) scale(1)`, opacity: 1, offset: .08},
       {transform: `translate(${x + sway}px,${y + (endY - y) * .35}px) rotate(${(r0 + r1) / 2}deg)`, offset: .4},
       {transform: `translate(${(x + endX) / 2 - sway}px,${y + (endY - y) * .7}px) rotate(${r1 - 25}deg)`, offset: .72},
@@ -290,25 +299,27 @@ body.pre .canopy img{animation-play-state:paused}
         if (e.pointerType !== 'mouse') return;
         if (Math.hypot(e.clientX - lx, e.clientY - ly) < 38 || falling > 30) return;
         lx = e.clientX; ly = e.clientY;
-        const size = 18 + Math.random() * 12;
+        const size = leafSize();
         fall(lx - size / 2, ly - size / 2, size, Math.random() * 360);
       }, {passive: true});
     }
-    // Now and then a leaf drops from a tree
-    const drop = () => {
-      const src = pick(canopyLeaves);
-      if (src) {
-        const b = src.getBoundingClientRect();
-        if (b.width) fall(b.left, b.top, Math.max(18, b.height), Math.random() * 360);
-      }
-      // now and then a gust shakes a few loose at once
-      if (Math.random() < .15) for (let k = 0; k < 2 + Math.random() * 4; k++) setTimeout(() => {
-        const b = pick(canopyLeaves).getBoundingClientRect();
-        if (b.width && falling < 30) fall(b.left, b.top, Math.max(18, b.height), Math.random() * 360);
-      }, k * 220);
-      setTimeout(drop, 900 + Math.random() * 1900);
+    // Leaves keep dropping off the tree, one at a time and now and then a few in a gust, so a visitor
+    // who stays long enough (about a quarter of an hour) watches the tree go bare.
+    const dropOne = () => {
+      if (document.body.classList.contains('pre')) return true; // wait until the visitor has entered
+      const src = canopyLeaves.shift();
+      if (!src) return false;
+      const b = src.getBoundingClientRect(), sz = src.offsetHeight;
+      src.style.visibility = 'hidden';
+      if (b.width && sz) fall(b.left + b.width / 2 - sz / 2, b.top + b.height / 2 - sz / 2, sz, parseFloat(src.style.rotate) || 0, true);
+      return true;
     };
-    setTimeout(drop, 2500);
+    const drop = () => {
+      if (!dropOne()) return; // the tree is bare
+      if (Math.random() < .15) for (let k = 1; k < 2 + Math.random() * 4; k++) setTimeout(dropOne, k * 220);
+      setTimeout(drop, 600 + Math.random() * 1400);
+    };
+    setTimeout(drop, 4000);
   }
 }
 </script>
