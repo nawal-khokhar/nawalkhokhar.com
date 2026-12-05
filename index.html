@@ -20,7 +20,7 @@
 <style>
 /* VOICE: quiet, calm, minimal; one screen, nothing extra.
    IDEA: a hand-pressed paper card with a list of doors on it.
-   PICTURE: hand-drawn tree on the right, leaves filling the canopy and settling on the ground.
+   PICTURE: Nawal's own hand-drawn tree on the right, leaves filling the canopy, falling and heaping up on the ground.
    COLOUR and TYPE: white paper and forest green, sage for greyed-out items; Spectral throughout.
    LAYOUT: one left column that fits the screen (name, tagline, links, footer); one tree on the right. */
 :root{color-scheme:light dark;
@@ -56,12 +56,12 @@ footer .credit{font-style:italic;white-space:nowrap}
 .birds:hover{color:var(--green)}
 @media(max-height:780px){li a,li .off{min-height:30px}.tag{margin-bottom:18px}footer{margin-top:18px}}
 @media(max-height:680px){li a,li .off{min-height:27px;font-size:17px}}
-.ground{position:fixed;left:0;right:0;bottom:0;height:44px;pointer-events:none;z-index:0}
+.ground{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 main{position:relative;z-index:2}
 .tree{position:fixed;bottom:0;left:calc(clamp(24px,10vw,170px) + 400px);height:108vh;width:auto;aspect-ratio:640/984;pointer-events:none;z-index:0}
 .tree img.trunk{position:absolute;inset:0;width:100%;height:100%}
 .canopy img{position:absolute;transform-origin:50% 90%;translate:-50% -50%}
-.lf{position:fixed;left:0;top:0;pointer-events:none;z-index:1;will-change:transform,opacity}
+.lf{position:absolute;left:0;bottom:0;pointer-events:none;z-index:1;will-change:transform,opacity}
 @keyframes grow{from{scale:0;opacity:0}to{scale:1;opacity:1}}
 @keyframes sway{from{rotate:var(--r)}to{rotate:calc(var(--r) + 7deg)}}
 .canopy img{animation:grow .7s cubic-bezier(.3,1.4,.5,1) both,sway 3.2s ease-in-out infinite alternate}
@@ -117,19 +117,19 @@ body.pre .canopy img{animation-play-state:paused}
   // To turn a WIP item on, paste its link into url. Leave url empty to keep it greyed out.
   const links = [
     // What I make and offer
-    {name: 'portfolio',          url: ''},
-    {name: 'fayakun shop',       url: 'https://fayakun.shop/'},
-    {name: 'fayakun podcast',    url: ''},
-    {name: 'financial advising', url: ''},
+    {name: 'Portfolio',          url: ''},
+    {name: 'Fayakun Shop',       url: 'https://fayakun.shop/'},
+    {name: 'Fayakun Podcast',    url: ''},
+    {name: 'Financial Advising', url: ''},
     // What I write and say
-    {name: 'blog',               url: 'https://substack.com/@cocobeaned', gap: true},
+    {name: 'Blog',               url: 'https://substack.com/@cocobeaned', gap: true},
     //{name: 'Essays',             url: ''},
     // What I support
     //{name: 'Causes',             url: '', gap: true},
     // Where to find me
-    {name: 'linkedin',           url: 'https://www.linkedin.com/in/-nawal-khokhar/', gap: true},
-    {name: 'github',             url: 'https://github.com/nawal-khokhar'},
-    {name: 'instagram',          url: 'https://www.instagram.com/creative.onion/'}
+    {name: 'LinkedIn',           url: 'https://www.linkedin.com/in/-nawal-khokhar/', gap: true},
+    {name: 'GitHub',             url: 'https://github.com/nawal-khokhar'},
+    {name: 'Instagram',          url: 'https://www.instagram.com/creative.onion/'}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     document.getElementById('links').innerHTML = links.map(l => {
@@ -178,56 +178,93 @@ body.pre .canopy img{animation-play-state:paused}
     canopyLeaves.push(...[...canopy.querySelectorAll('img')].slice(260));
   }
 
+  // Leaf pile: the bottom of the page is split into narrow columns. Each leaf lands on top of
+  // whatever is already in its column, so fallen leaves stack up into soft heaps that grow over time.
   const ground = document.getElementById('ground');
-  const MAX = 70, piled = [];
+  const COL = 10, piled = [];
+  const H = () => ground.clientHeight || innerHeight;
+  let cols = [], W = innerWidth;
+  const maxH = () => innerWidth < 600 ? Math.min(H() * .09, 60) : Math.min(H() * .2, 160);
+  const resetCols = () => { W = innerWidth; cols = new Array(Math.ceil(W / COL) + 1).fill(0); };
+  resetCols();
   const make = size => {
     const el = document.createElement('img');
     el.className = 'lf'; el.alt = ''; el.src = pick(LEAVES);
     el.style.height = size + 'px';
     return el;
   };
-  const rest = (el, x, size, rot) => {
-    const y = innerHeight - size * .8 - Math.random() * 22;
-    el.style.transform = `translate(${x}px,${y}px) rotate(${rot}deg)`;
-    el.style.opacity = .7 + Math.random() * .3;
-    el.dataset.x = x; el.dataset.s = size; el.dataset.r = rot;
-    piled.push(el);
-    if (piled.length > MAX) {
-      const old = piled.shift();
-      old.animate([{opacity: old.style.opacity}, {opacity: 0}], {duration: 600}).onfinish = () => old.remove();
+  // leaves lie mostly flat: about 90 or 270 degrees, with some tilt
+  const flat = () => (Math.random() < .5 ? 90 : 270) + (Math.random() - .5) * 70;
+  // Find where a leaf of this size dropped near x will come to rest, and claim that space.
+  const claim = (x, size) => {
+    const w = size * .9, cap = maxH();
+    let c = Math.max(0, Math.min(cols.length - 1, Math.round((x + size / 2) / COL)));
+    // roll downhill a little, like a real heap, so piles spread instead of forming towers
+    for (let k = 0; k < 6; k++) {
+      const l = cols[c - 1] ?? Infinity, r = cols[c + 1] ?? Infinity, h = cols[c];
+      if (l < h - 5 && l <= r) c--; else if (r < h - 5) c++; else break;
     }
+    const span = Math.max(1, Math.round(w / COL / 2));
+    let top = 0;
+    for (let d = -span; d <= span; d++) top = Math.max(top, cols[c + d] ?? 0);
+    if (top >= cap) return null; // this spot is full
+    const thick = size * (.12 + Math.random() * .1);
+    for (let d = -span; d <= span; d++) if (cols[c + d] !== undefined) cols[c + d] = Math.max(cols[c + d], top + thick * (1 - Math.abs(d) / (span + 1) * .6));
+    return {x: c * COL - size / 2, y: size * .38 - top}; // y is measured up from the bottom edge
   };
-  const bed = Math.round(innerWidth / 34);
+  const settle = (el, spot, size, rot) => {
+    el.style.transform = `translate(${spot.x}px,${spot.y}px) rotate(${rot}deg)`;
+    el.style.opacity = .82 + Math.random() * .18;
+    el.dataset.fx = (spot.x + size / 2) / W; el.dataset.s = size; el.dataset.r = rot;
+    piled.push(el);
+  };
+  const fadeOut = el => el.animate([{opacity: el.style.opacity || 1}, {opacity: 0}], {duration: 900}).onfinish = () => el.remove();
+
+  // a thin layer to start with
+  const bed = Math.round(innerWidth / 26);
   for (let i = 0; i < bed; i++) {
-    const size = 18 + Math.random() * 12, el = make(size);
+    const size = 18 + Math.random() * 12, el = make(size), spot = claim(Math.random() * innerWidth, size);
+    if (!spot) continue;
     ground.appendChild(el);
-    rest(el, Math.random() * (innerWidth - size), size, 50 + Math.random() * 80 * (Math.random() < .5 ? 1 : -1) + (Math.random() < .5 ? 180 : 0));
+    settle(el, spot, size, flat());
   }
+  // on resize, rebuild the heaps in the same order at the same relative positions
+  let rt;
   addEventListener('resize', () => {
-    for (const el of piled) {
-      const sz = +el.dataset.s, x = Math.min(+el.dataset.x, innerWidth - sz);
-      el.style.transform = `translate(${x}px,${innerHeight - sz * .8 - Math.random() * 22}px) rotate(${el.dataset.r}deg)`;
-    }
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      const old = piled.splice(0);
+      resetCols();
+      for (const el of old) {
+        const sz = +el.dataset.s, spot = claim(+el.dataset.fx * innerWidth - sz / 2, sz);
+        if (spot) settle(el, spot, sz, +el.dataset.r); else el.remove();
+      }
+    }, 150);
   });
 
   let falling = 0;
-  const fall = (x, y, size, r0) => {
+  const fall = (x, vy, size, r0) => {
     falling++;
+    const y = vy - (H() - size); // leaves are anchored to the bottom edge
     const el = make(size);
     ground.appendChild(el);
-    const endX = Math.max(0, Math.min(innerWidth - size, x + (Math.random() - .5) * 140));
-    const endY = innerHeight - size * .8 - Math.random() * 22;
-    const r1 = r0 + (Math.random() - .5) * 540;
+    const aimX = Math.max(0, Math.min(innerWidth - size, x + (Math.random() - .5) * 160));
+    const spot = claim(aimX, size);
+    const endX = spot ? spot.x : aimX, endY = spot ? spot.y : size * .38;
+    const r1 = flat() + 360 * Math.round((Math.random() - .5) * 2);
     const sway = (Math.random() < .5 ? -1 : 1) * (20 + Math.random() * 30);
     el.animate([
       {transform: `translate(${x}px,${y}px) rotate(${r0}deg) scale(.6)`, opacity: 0},
       {transform: `translate(${x}px,${y + 6}px) rotate(${r0 + 20}deg) scale(1)`, opacity: 1, offset: .08},
       {transform: `translate(${x + sway}px,${y + (endY - y) * .35}px) rotate(${(r0 + r1) / 2}deg)`, offset: .4},
-      {transform: `translate(${(x + endX) / 2 - sway}px,${y + (endY - y) * .7}px) rotate(${r1 - 30}deg)`, offset: .72},
-      {transform: `translate(${endX}px,${endY}px) rotate(${r1}deg)`, opacity: .9}
-    ], {duration: 1800 + Math.max(0, endY - y) * 3, easing: 'ease-in-out'}).onfinish = () => { falling--; rest(el, endX, size, r1); };
+      {transform: `translate(${(x + endX) / 2 - sway}px,${y + (endY - y) * .7}px) rotate(${r1 - 25}deg)`, offset: .72},
+      {transform: `translate(${endX}px,${endY}px) rotate(${r1}deg)`, opacity: .95}
+    ], {duration: 1800 + Math.max(0, endY - y) * 3, easing: 'ease-in-out'}).onfinish = () => {
+      falling--;
+      if (spot) settle(el, spot, size, r1);
+      else { el.style.transform = `translate(${endX}px,${endY}px) rotate(${r1}deg)`; fadeOut(el); } // pile is full here
+    };
   };
-
 
   // Tire swing: a gentle pendulum; click or tap the tire to give it a push.
   {
@@ -251,7 +288,7 @@ body.pre .canopy img{animation-play-state:paused}
       let lx = -99, ly = -99;
       addEventListener('pointermove', e => {
         if (e.pointerType !== 'mouse') return;
-        if (Math.hypot(e.clientX - lx, e.clientY - ly) < 38 || falling > 20) return;
+        if (Math.hypot(e.clientX - lx, e.clientY - ly) < 38 || falling > 30) return;
         lx = e.clientX; ly = e.clientY;
         const size = 18 + Math.random() * 12;
         fall(lx - size / 2, ly - size / 2, size, Math.random() * 360);
@@ -264,7 +301,12 @@ body.pre .canopy img{animation-play-state:paused}
         const b = src.getBoundingClientRect();
         if (b.width) fall(b.left, b.top, Math.max(18, b.height), Math.random() * 360);
       }
-      setTimeout(drop, 2500 + Math.random() * 3500);
+      // now and then a gust shakes a few loose at once
+      if (Math.random() < .15) for (let k = 0; k < 2 + Math.random() * 4; k++) setTimeout(() => {
+        const b = pick(canopyLeaves).getBoundingClientRect();
+        if (b.width && falling < 30) fall(b.left, b.top, Math.max(18, b.height), Math.random() * 360);
+      }, k * 220);
+      setTimeout(drop, 900 + Math.random() * 1900);
     };
     setTimeout(drop, 2500);
   }
