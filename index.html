@@ -71,9 +71,9 @@ main{position:relative;z-index:2}
 .swing .rope{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .swing .tire{position:absolute;left:0;top:0;width:17.9%;height:auto;transform-origin:59% 1%;pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;will-change:transform}
 .swing .tire.held{cursor:grabbing}
-@media(max-width:900px){.tree{left:auto;right:-14vw;height:88vh}}
-@media(max-width:600px){.tree{right:-8vw;height:min(52svh,100vw)}main{text-shadow:0 0 3px var(--bg),0 0 8px var(--bg),0 0 14px var(--bg)}}
-@media(pointer:coarse){.swing .tire{padding:14px;margin:-14px}} /* bigger invisible grab area for fingers */
+@media(max-width:900px){.tree{left:auto;right:-4vw;height:min(78vh,130vw)}main{text-shadow:0 0 3px var(--bg),0 0 8px var(--bg),0 0 14px var(--bg)}}
+@media(max-width:600px){.tree{right:-4vw;height:min(52svh,100vw)}}
+@media(pointer:coarse){.swing .tire{box-sizing:content-box;padding:14px;margin:-14px;transform-origin:calc(59% - 2.52px) calc(1% + 13.72px)}} /* bigger invisible grab area for fingers; the drawing itself keeps its size and position */
 
 /* Welcome screen: the real page name is moved to the centre while the rest is hidden, then glides home */
 .intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;text-align:center;pointer-events:none}
