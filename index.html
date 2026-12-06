@@ -65,10 +65,10 @@ main{position:relative;z-index:2}
 @keyframes grow{from{scale:0;opacity:0}to{scale:1;opacity:1}}
 @keyframes sway{from{rotate:var(--r)}to{rotate:calc(var(--r) + 7deg)}}
 .canopy img{animation:grow .7s cubic-bezier(.3,1.4,.5,1) both,sway 3.2s ease-in-out infinite alternate}
-.swing{position:absolute;left:79.3%;top:35.8%;width:17.9%;height:46.7%;margin-left:-8.95%;transform-origin:50% 0;pointer-events:none}
-.swing{display:flex;flex-direction:column;align-items:center}
-.swing .rope{flex:1;width:10%;margin-bottom:-2%;display:block}
-.swing .tire{position:relative;width:100%;height:auto;margin-left:-18%;display:block;pointer-events:auto;cursor:grab;-webkit-user-drag:none;user-select:none}
+.swing{position:absolute;inset:0;pointer-events:none}
+.swing .rope{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.swing .tire{position:absolute;left:0;top:0;width:17.9%;height:auto;transform-origin:59% 1%;pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;will-change:transform}
+.swing .tire.held{cursor:grabbing}
 @media(max-width:900px){.tree{left:auto;right:-14vw;height:88vh}}
 @media(max-width:600px){.tree{right:-34vw;height:min(58svh,112vw)}}
 
@@ -101,8 +101,8 @@ body.pre .canopy img{animation-play-state:paused}
 </div>
 <div class="tree" aria-hidden="true"><img class="trunk" src="img/tree.webp" alt="">
   <div class="swing" id="swing">
-    <svg class="rope" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M5 0V100" stroke="#c88f75" stroke-width="3.4" vector-effect="non-scaling-stroke"/><path d="M5.6 0V100" stroke="#a8735c" stroke-width="1.2" stroke-dasharray="3 5" vector-effect="non-scaling-stroke" opacity=".8"/></svg>
-    <img class="tire" id="push" src="img/tire.webp" alt="" title="Give it a push">
+    <svg class="rope" id="rope" aria-hidden="true"><path id="ropeA" fill="none" stroke="#c88f75" stroke-linecap="round" stroke-linejoin="round"/><path id="ropeB" fill="none" stroke="#a8735c" stroke-linecap="round" stroke-dasharray="3 5" opacity=".8"/></svg>
+    <img class="tire" id="push" src="img/tire.webp" alt="" title="Grab the tire and swing it" draggable="false">
   </div>
   <div class="canopy"></div></div>
 <div class="ground" id="ground" aria-hidden="true"></div>
@@ -275,21 +275,131 @@ body.pre .canopy img{animation-play-state:paused}
     };
   };
 
-  // Tire swing: a gentle pendulum; click or tap the tire to give it a push.
+  // Tire swing with a real rope. The rope is a chain of points (Verlet physics) tied to the knot
+  // on the branch. Visitors can grab the tire with a mouse or finger, pull it anywhere the rope
+  // reaches, and let go: it swings from there, and the rope bends and straightens as it moves.
   {
-    const sw = document.getElementById('swing');
-    // Wind: a slight lean plus a small sway whose strength rises and falls in slow, irregular gusts.
-    let push = 0, t = 0, last = performance.now();
-    const tick = now => {
-      const dt = Math.min(50, now - last) / 1000; last = now; t += dt;
-      push *= Math.exp(-dt / 3);
-      const gust = Math.max(0, .5 + .5 * Math.sin(t * .29) * Math.sin(t * .13 + 2));
-      const a = .7 * gust + (.5 + 1.3 * gust) * Math.sin(t * 1.7) + .25 * Math.sin(t * 3.3 + 1) + push * Math.sin(t * 2.1);
-      sw.style.transform = `rotate(${a.toFixed(2)}deg)`;
-      requestAnimationFrame(tick);
+    const box = document.querySelector('.tree'), tire = document.getElementById('push');
+    const ropeA = document.getElementById('ropeA'), ropeB = document.getElementById('ropeB');
+    const KNOT = [.796, .358];          // knot position, as a fraction of the tree drawing
+    const TIE = [.59, .01];             // where the rope meets the tire, as a fraction of the tire image
+    const N = 14;                       // rope points
+    let W, H, A, L, seg, tw, th, g, pts = [], old = [];
+    let held = false, grab = [0, 0], target = null, downAt = null, moved = 0, vel = [0, 0], lastP = null, lastT = 0;
+    const setup = () => {
+      const pw = W, ph = H;
+      W = box.clientWidth; H = box.clientHeight;
+      if (!W || !H) return false;
+      const keep = pts.length && pw && ph; // on a resize, keep the rope's current shape, just rescaled
+      if (keep) for (const q of [...pts, ...old]) { q[0] *= W / pw; q[1] *= H / ph; }
+      tw = W * .179; th = tw * (tire.naturalHeight / tire.naturalWidth || 1.02);
+      A = [W * KNOT[0], H * KNOT[1]];
+      L = Math.max(40, H * .463 - th + W * .004);
+      seg = L / (N - 1);
+      g = 6 * L;                        // gravity scaled so the swing period feels natural (about 2.5 s)
+      if (!keep) {
+        pts = []; old = [];
+        for (let i = 0; i < N; i++) { pts.push([A[0], A[1] + seg * i]); old.push([A[0], A[1] + seg * i]); }
+      }
+      const sw = Math.max(1.6, W * .0055);
+      ropeA.setAttribute('stroke-width', sw); ropeB.setAttribute('stroke-width', sw * .35);
+      return true;
     };
-    if (!still) requestAnimationFrame(tick);
-    document.getElementById('push').addEventListener('pointerdown', () => { push = Math.min(push + 10, 20); });
+    const local = e => { const r = box.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const clampToRope = p => {
+      const dx = p[0] - A[0], dy = p[1] - A[1], d = Math.hypot(dx, dy), max = L * .995;
+      return d > max ? [A[0] + dx / d * max, A[1] + dy / d * max] : p;
+    };
+    let t = 0;
+    const step = dt => {
+      t += dt;
+      const gust = still ? 0 : Math.max(0, .5 + .5 * Math.sin(t * .29) * Math.sin(t * .13 + 2));
+      const wind = (gust * .9 + .25 * Math.sin(t * 1.3)) * L * .35;
+      for (let i = 1; i < N; i++) {
+        const p = pts[i], o = old[i];
+        const damp = i === N - 1 ? .997 : .985;
+        const vx = (p[0] - o[0]) * damp, vy = (p[1] - o[1]) * damp;
+        o[0] = p[0]; o[1] = p[1];
+        p[0] += vx + wind * (i / N) * dt * dt;
+        p[1] += vy + g * dt * dt;
+      }
+      if (held && target) {
+        // follow the finger smoothly instead of teleporting, and keep no momentum while held
+        const t2 = clampToRope(target), e = pts[N - 1], k = 1 - Math.exp(-dt * 30);
+        e[0] += (t2[0] - e[0]) * k; e[1] += (t2[1] - e[1]) * k;
+        old[N - 1] = e.slice();
+        for (let i = 1; i < N - 1; i++) { old[i][0] += (pts[i][0] - old[i][0]) * .15; old[i][1] += (pts[i][1] - old[i][1]) * .15; }
+      }
+      for (let k = 0; k < 24; k++) {
+        pts[0][0] = A[0]; pts[0][1] = A[1];
+        for (let i = 0; i < N - 1; i++) {
+          const a = pts[i], b = pts[i + 1];
+          const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1e-6, diff = (d - seg) / d;
+          // the knot never moves, the held tire never moves, and the heavy tire end moves less than the rope
+          const wa = i === 0 ? 0 : 1, wb = (i + 1 === N - 1) ? (held ? 0 : .25) : 1, sum = wa + wb || 1;
+          a[0] += dx * diff * wa / sum; a[1] += dy * diff * wa / sum;
+          b[0] -= dx * diff * wb / sum; b[1] -= dy * diff * wb / sum;
+        }
+      }
+    };
+    const draw = () => {
+      let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+      for (let i = 1; i < N - 1; i++) {
+        const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
+        d += ` Q${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
+      }
+      d += ` L${pts[N - 1][0].toFixed(1)} ${pts[N - 1][1].toFixed(1)}`;
+      ropeA.setAttribute('d', d); ropeB.setAttribute('d', d);
+      const e = pts[N - 1], p = pts[N - 3];
+      const ang = -Math.atan2(e[0] - p[0], e[1] - p[1]) * 180 / Math.PI;
+      tire.style.transform = `translate(${(e[0] - TIE[0] * tw).toFixed(1)}px,${(e[1] - TIE[1] * th).toFixed(1)}px) rotate(${ang.toFixed(1)}deg)`;
+    };
+    let last = performance.now(), acc = 0;
+    const loop = now => {
+      acc += Math.min(100, now - last) / 1000; last = now;
+      if (box.clientWidth !== W || box.clientHeight !== H) setup();
+      while (acc >= 1 / 120) { step(1 / 120); acc -= 1 / 120; }
+      draw();
+      requestAnimationFrame(loop);
+    };
+    const start = () => { if (setup()) { last = performance.now(); requestAnimationFrame(loop); } else setTimeout(start, 200); };
+    if (tire.complete) start(); else tire.addEventListener('load', start, {once: true});
+
+    tire.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      try { tire.setPointerCapture(e.pointerId); } catch (err) {}
+      held = true; tire.classList.add('held');
+      const p = local(e), end = pts[N - 1];
+      grab = [p[0] - end[0], p[1] - end[1]];
+      target = end.slice(); downAt = p; moved = 0; vel = [0, 0]; lastP = p; lastT = e.timeStamp;
+    });
+    tire.addEventListener('pointermove', e => {
+      if (!held) return;
+      const p = local(e);
+      moved = Math.max(moved, Math.hypot(p[0] - downAt[0], p[1] - downAt[1]));
+      target = [p[0] - grab[0], p[1] - grab[1]];
+      // smoothed pointer speed (px per second), used as the throw speed on release
+      const dtm = Math.max(1, e.timeStamp - lastT) / 1000;
+      const k = Math.min(1, dtm * 12);
+      vel = [vel[0] + ((p[0] - lastP[0]) / dtm - vel[0]) * k, vel[1] + ((p[1] - lastP[1]) / dtm - vel[1]) * k];
+      lastP = p; lastT = e.timeStamp;
+    });
+    const letGo = () => {
+      if (!held) return;
+      held = false; tire.classList.remove('held'); target = null;
+      // throw with the hand's recent speed, capped so it stays a playful swing rather than a slingshot
+      const paused = performance.now() - lastT > 80; // the hand had stopped before letting go
+      let vx = paused ? 0 : vel[0], vy = paused ? 0 : vel[1];
+      const sp = Math.hypot(vx, vy), cap = L * 2.2;
+      if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
+      const e = pts[N - 1];
+      old[N - 1] = [e[0] - vx / 120, e[1] - vy / 120];
+      // a tap without dragging gives the tire a little push
+      if (moved < 6) old[N - 1][0] += (Math.random() < .5 ? -1 : 1) * L * .03;
+    };
+    tire.addEventListener('pointerup', letGo);
+    tire.addEventListener('pointercancel', letGo);
+    tire.addEventListener('lostpointercapture', letGo);
   }
   if (!still) {
     // Mouse trail
