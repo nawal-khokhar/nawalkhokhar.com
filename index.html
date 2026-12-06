@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nawal Khokhar</title>
 <meta name="description" content="Nawal Khokhar: artist, activist, technologist.">
+<meta name="color-scheme" content="light">
 <meta name="robots" content="noai, noimageai">
 <meta name="ai-usage" content="no-train">
 <link rel="canonical" href="https://nawalkhokhar.com/">
@@ -23,7 +24,7 @@
    PICTURE: Nawal's own hand-drawn tree on the right, leaves filling the canopy, falling and heaping up on the ground.
    COLOUR and TYPE: white paper and forest green, sage for greyed-out items; Spectral throughout.
    LAYOUT: one left column that fits the screen (name, tagline, links, footer); one tree on the right. */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
   --bg:light-dark(#fbfbf7,#16201a);
   --ink:light-dark(#22362a,#e9efe6);
   --green:light-dark(#3d5a40,#a7c4a0);
@@ -31,18 +32,19 @@
   --line:light-dark(#d9e1d6,#2c3a30);
   --tile:light-dark(#ffffff,#1c2820);
   --wip:light-dark(#f1f3ee,#19221c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Spectral,Georgia,serif;
   min-height:100svh;display:grid;align-items:center;justify-items:start;padding:clamp(20px,5vh,56px) 20px calc(clamp(20px,5vh,56px) + 36px) clamp(24px,10vw,170px)}
 main{width:100%;max-width:460px;text-align:left}
+/* Crumpled paper background. The site always stays in light mode, since the paper is light. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(img/background.webp) center/cover no-repeat;pointer-events:none}
 .leaf{height:.42em;width:auto;margin-left:.05em;vertical-align:baseline;transform:rotate(58deg);transform-origin:50% 100%}
-h1{font-weight:600;font-size:clamp(40px,7vw,56px);line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-weight:600;font-size:clamp(40px,7vw,56px);line-height:1.15;padding-bottom:.04em;margin:0;letter-spacing:-.01em}
 .tag{margin:10px 0 clamp(22px,5vh,40px);color:var(--green);font-size:15px;letter-spacing:.02em}
 .tag span{color:var(--soft);padding:0 .5em}
 ul{list-style:none;margin:0;padding:0;display:grid;justify-items:start;gap:clamp(2px,.8vh,8px)}
-li a,li .off{display:inline-flex;gap:8px;min-height:36px;align-items:center;font-size:18px;text-decoration:none}
+li a,li .off{display:inline-flex;gap:8px;min-height:36px;align-items:center;font-size:18px;line-height:1.4;padding:1px 0 3px;overflow:visible;text-decoration:none}
 li a{color:var(--ink);background:linear-gradient(var(--green),var(--green)) 0 100%/0 1px no-repeat;transition:background-size .25s,color .2s}
 li a:hover,li a:focus-visible{color:var(--green);background-size:100% 1px}
 :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:2px}
@@ -70,14 +72,15 @@ main{position:relative;z-index:2}
 .swing .tire{position:absolute;left:0;top:0;width:17.9%;height:auto;transform-origin:59% 1%;pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;will-change:transform}
 .swing .tire.held{cursor:grabbing}
 @media(max-width:900px){.tree{left:auto;right:-14vw;height:88vh}}
-@media(max-width:600px){.tree{right:-34vw;height:min(58svh,112vw)}}
+@media(max-width:600px){.tree{right:-8vw;height:min(52svh,100vw)}main{text-shadow:0 0 3px var(--bg),0 0 8px var(--bg),0 0 14px var(--bg)}}
+@media(pointer:coarse){.swing .tire{padding:14px;margin:-14px}} /* bigger invisible grab area for fingers */
 
 /* Welcome screen: the real page name is moved to the centre while the rest is hidden, then glides home */
 .intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;text-align:center;pointer-events:none}
 .intro .enter{pointer-events:auto}
 .intro p{margin:0;font-size:clamp(26px,4.4vw,44px);line-height:1.25;color:var(--ink);text-wrap:balance}
 .intro .hi{transition:opacity .5s}
-.intro .ph{display:inline-block;visibility:hidden;font-weight:600;font-size:clamp(40px,7vw,56px);letter-spacing:-.01em;line-height:1.05;white-space:nowrap}
+.intro .ph{display:inline-block;visibility:hidden;font-weight:600;font-size:clamp(40px,7vw,56px);letter-spacing:-.01em;line-height:1.15;padding-bottom:.04em;white-space:nowrap}
 .enter{margin-top:clamp(22px,5vh,40px);font:inherit;font-size:17px;color:var(--green);background:none;border:0;padding:10px 4px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:5px;transition:opacity .4s,color .2s}
 .enter:hover,.enter:focus-visible{color:var(--ink);text-decoration-color:var(--green)}
 .intro.go .hi,.intro.go .enter{opacity:0}
